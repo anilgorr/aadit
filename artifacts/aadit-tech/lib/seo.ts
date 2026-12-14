@@ -11,6 +11,7 @@ import {
   SOCIAL_PROFILES,
   absoluteUrl,
 } from './site'
+import { TITLE_OVERRIDES } from './title-overrides'
 
 export const ORGANIZATION_ID = absoluteUrl('/#organization')
 export const WEBSITE_ID = absoluteUrl('/#website')
@@ -60,7 +61,8 @@ function normalizeMetadataText(value: string) {
  */
 export function buildMetadata(input: PageMetaInput): Metadata {
   const url = absoluteUrl(input.path)
-  const absoluteTitle = input.absoluteTitle ? normalizeMetadataText(input.absoluteTitle) : undefined
+  const exactTitle = TITLE_OVERRIDES[input.path] ?? input.absoluteTitle
+  const absoluteTitle = exactTitle ? normalizeMetadataText(exactTitle) : undefined
   const title = absoluteTitle ? absoluteTitle : input.title ? normalizeMetadataText(input.title) : undefined
   const ogTitle = absoluteTitle
     ? (title ?? SITE_NAME)

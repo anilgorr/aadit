@@ -6,6 +6,8 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { JsonLd } from '@/components/json-ld'
 import { Accordion } from '@/components/ui/accordion'
+import { ContextualParagraph } from '@/components/contextual-paragraph'
+import { COMPARE_LINK_PARAGRAPH } from '@/lib/contextual-links'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { Card } from '@/components/ui/card'
 import { Section } from '@/components/ui/section'
@@ -187,6 +189,7 @@ export default function Soc2VsIso27001Page() {
         <Section background="muted">
           <div className="mx-auto max-w-3xl">
             <div className="mb-12"><EditorialSections sections={COMPARISON_GUIDE} /></div>
+            <ContextualParagraph parts={COMPARE_LINK_PARAGRAPH} className="mb-10 leading-relaxed text-muted-foreground" />
             <h2 className="mb-8 text-2xl font-bold text-foreground">Frequently asked questions</h2>
             <Accordion items={FAQs} />
           </div>

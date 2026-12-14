@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation'
 import { INDUSTRY_GUIDES } from '@/lib/industry-guides'
 import { EditorialSections } from '@/components/editorial-sections'
+import { ContextualParagraph } from '@/components/contextual-paragraph'
+import { INDUSTRY_LINK_PARAGRAPHS } from '@/lib/contextual-links'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ShieldCheck } from 'lucide-react'
@@ -69,6 +71,9 @@ export default async function IndustryPage({ params }: PageParams) {
               {industry.intro.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
+              {INDUSTRY_LINK_PARAGRAPHS[industry.slug] && (
+                <ContextualParagraph parts={INDUSTRY_LINK_PARAGRAPHS[industry.slug]} />
+              )}
             </div>
             <div className="mt-8">
               <Link href="/contact" className={buttonVariants({ variant: 'primary', size: 'lg' })}>
