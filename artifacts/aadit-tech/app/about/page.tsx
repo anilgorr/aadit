@@ -8,6 +8,8 @@ import { Card } from '@/components/ui/card'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { buttonVariants } from '@/components/ui/button'
 import { buildMetadata } from '@/lib/seo'
+import { ContextualParagraph } from '@/components/contextual-paragraph'
+import { ABOUT_LINK_PARAGRAPH } from '@/lib/contextual-links'
 import { JsonLd } from '@/components/json-ld'
 import { webPageSchema } from '@/lib/seo'
 
@@ -173,6 +175,7 @@ export default function AboutPage() {
               SOC, VAPT, Cloud Security, ISO 27001 Consulting, GRC, and SOC 2 Compliance under one
               roof.
             </p>
+            <ContextualParagraph parts={ABOUT_LINK_PARAGRAPH} className="mt-6 max-w-2xl text-muted-foreground" />
           </div>
         </Section>
 

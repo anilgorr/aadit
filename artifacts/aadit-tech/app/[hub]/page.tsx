@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation"
 import { HUB_GUIDES, SERVICE_NOTES } from "@/lib/hub-guides"
 import { EditorialSections } from "@/components/editorial-sections"
+import { ContextualParagraph } from "@/components/contextual-paragraph"
+import { HUB_LINK_PARAGRAPHS } from "@/lib/contextual-links"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
@@ -83,6 +85,12 @@ export default async function HubPage({ params }: PageParams) {
         </Section>
 
         <Section>
+          {HUB_LINK_PARAGRAPHS[hub] && (
+            <ContextualParagraph
+              parts={HUB_LINK_PARAGRAPHS[hub]}
+              className="mx-auto mb-10 max-w-4xl text-lg leading-relaxed text-muted-foreground"
+            />
+          )}
           {children.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {children.map((service) => (

@@ -3,6 +3,8 @@ import { resourcePages } from '@/.velite'
 import { EditorialPage } from '@/components/editorial-page'
 import { GLOSSARY_GUIDES } from '@/lib/glossary-guides'
 import { EditorialSections } from '@/components/editorial-sections'
+import { ContextualParagraph } from '@/components/contextual-paragraph'
+import { GLOSSARY_LEADINS } from '@/lib/contextual-links'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -108,6 +110,12 @@ export default async function GlossaryTermPage({ params }: PageParams) {
             <p className="mt-6 text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
               {term.definition}
             </p>
+            {GLOSSARY_LEADINS[term.slug] && (
+              <ContextualParagraph
+                parts={GLOSSARY_LEADINS[term.slug]}
+                className="mt-6 text-base leading-relaxed text-muted-foreground"
+              />
+            )}
           </div>
         </Section>
 
