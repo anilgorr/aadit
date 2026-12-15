@@ -666,7 +666,7 @@ export function ServicePageTemplate({
             id="overview"
             style={{ maxWidth: '880px', margin: '0 auto', padding: '72px 24px 0' }}
           >
-            <div className="svc-prose">
+            <div className="svc-prose svc-cards">
               <MDXContent code={service.content} components={mdxComponents} />
             </div>
           </section>
