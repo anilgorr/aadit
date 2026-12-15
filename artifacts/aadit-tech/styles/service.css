@@ -1,0 +1,139 @@
+/* Service pages. Used together with home.css (same .home-v2 wrapper, same motion classes). */
+.home-v2 .svc-prose {
+  color: #44537a;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.home-v2 .svc-prose > * + * {
+  margin-top: 18px;
+}
+.home-v2 .svc-prose > p:first-child {
+  font-size: 20px;
+  line-height: 1.65;
+  color: #14244a;
+}
+.home-v2 .svc-prose h2 {
+  margin-top: 64px;
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #14244a;
+  padding-top: 22px;
+  border-top: 2px solid #33589a;
+  scroll-margin-top: 96px;
+}
+.home-v2 .svc-prose h3 {
+  margin-top: 36px;
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #14244a;
+}
+.home-v2 .svc-prose strong {
+  color: #14244a;
+  font-weight: 700;
+}
+.home-v2 .svc-prose a {
+  color: #33589a;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-v2 .svc-prose a:hover {
+  color: #14244a;
+}
+.home-v2 .svc-prose ul,
+.home-v2 .svc-prose ol {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.home-v2 .svc-prose ul {
+  list-style: disc;
+}
+.home-v2 .svc-prose ol {
+  list-style: decimal;
+}
+.home-v2 .svc-prose li::marker {
+  color: #33589a;
+  font-weight: 700;
+}
+/* Lists whose items open with a bold term ("**Protect** — ...") become a card grid. */
+.home-v2 .svc-prose ul:has(> li > strong:first-child) {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.home-v2 .svc-prose ul:has(> li > strong:first-child) > li {
+  background: #ffffff;
+  border: 1px solid #d3ddf0;
+  border-radius: 18px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.home-v2 .svc-prose ul:has(> li > strong:first-child) > li:hover {
+  transform: translateY(-4px);
+  border-color: #33589a;
+  box-shadow: 0 18px 36px -22px #33589a;
+}
+.home-v2 .svc-prose ul:has(> li > strong:first-child) > li > strong:first-child {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #33589a;
+}
+.home-v2 .svc-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid #33589a;
+  border-radius: 18px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.home-v2 .svc-prose th {
+  background: #33589a;
+  color: #ffffff;
+  text-align: left;
+  padding: 14px 16px;
+  font-family: var(--font-manrope), sans-serif;
+}
+.home-v2 .svc-prose td {
+  padding: 14px 16px;
+  border-top: 1px solid #d3ddf0;
+}
+.home-v2 .svc-prose blockquote {
+  border-left: 4px solid #33589a;
+  background: #eef3fb;
+  border-radius: 0 14px 14px 0;
+  padding: 16px 20px;
+  color: #14244a;
+}
+.home-v2 .svc-nav a {
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.home-v2 .svc-nav a:hover {
+  transform: translateY(-2px);
+  border-color: #33589a;
+}
+.home-v2 .svc-crumbs ol {
+  color: #44537a;
+}
+.home-v2 [id] {
+  scroll-margin-top: 96px;
+}

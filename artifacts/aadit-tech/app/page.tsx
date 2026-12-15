@@ -5,8 +5,8 @@ import { Footer } from '@/components/footer'
 import { JsonLd } from '@/components/json-ld'
 import { buildMetadata, webPageSchema, faqSchema } from '@/lib/seo'
 import home from '@/content/homepage.json'
-import { Manrope } from 'next/font/google'
 import '../styles/home.css'
+import { manrope } from '@/lib/fonts'
 import { HomeTop } from '@/components/home/home-top'
 import { HomeStats, HomeSteps } from '@/components/home/home-motion'
 import {
@@ -19,14 +19,6 @@ import {
   HomeFaq,
   HomeCta,
 } from '@/components/home/home-sections'
-
-// Display face for the homepage headings; body text stays on the site font.
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['600', '800'],
-  variable: '--font-manrope',
-  display: 'swap',
-})
 
 export const metadata: Metadata = buildMetadata({
   path: '/',
