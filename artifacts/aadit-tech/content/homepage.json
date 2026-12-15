@@ -1,7 +1,7 @@
 {
   "heading": "Cybersecurity, Compliance and Managed IT — Under One Accountable Partner",
   "intro": "Aadit Technologies is a cybersecurity, compliance and managed IT services company that has worked with businesses since 2017. We run security testing and 24/7 monitoring, take organisations through ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR and India’s DPDP Act, and operate the IT that everything else depends on — with one team accountable for all three.",
-  "updatedAt": "2026-10-12",
+  "updatedAt": "2026-12-15",
   "sections": {
     "Why companies come to us": [
       "Three situations bring most clients through the door.",
@@ -36,9 +36,12 @@
       "Backup and disaster recovery — backups that run, and restores that have been tested."
     ],
     "Who we work with": [
-      "Startups and scaleups — right-sized security and the certification needed to close enterprise deals and pass investor due diligence.",
-      "Healthcare and BFSI — HIPAA, RBI cybersecurity guidelines, PCI DSS and ISO 27001, with continuous monitoring.",
-      "E-commerce and fintech — PCI DSS, GDPR and DPDP, fraud prevention, and application and API security testing."
+      "Startups and scaleups — Right-sized security and the certification needed to close enterprise deals and pass investor due diligence.",
+      "Healthcare and life sciences — HIPAA and ISO 27001, with continuous monitoring of the systems that hold patient data.",
+      "E-commerce, fintech and payments — PCI DSS, GDPR and DPDP, fraud prevention, and application and API security testing.",
+      "Banking, financial services and insurance — RBI cybersecurity guidelines, PCI DSS and ISO 27001, with continuous monitoring.",
+      "SaaS and technology companies — SOC 2, ISO 27001 and penetration testing for teams whose customers send a security review before they sign.",
+      "Growing mid-sized businesses — Managed IT, help desk and cloud for companies whose IT has outpaced the internal team."
     ],
     "Why one partner for all three": [
       "Security, compliance and IT are usually bought from three different vendors, and the gaps between them are where incidents happen. The compliance consultant writes a policy that the IT provider never implements. The security vendor finds a vulnerability that nobody is contracted to fix. The evidence an auditor wants sits in a system none of them operate.",
