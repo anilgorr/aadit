@@ -1,51 +1,240 @@
 /* Homepage (guided-path design). Everything is scoped to .home-v2 so no other
    page is affected. Motion only touches transform / opacity / stroke offsets,
    and is switched off entirely for prefers-reduced-motion. */
-.home-v2 { background: #ffffff; color: #14244a; overflow: hidden; }
-.home-v2 summary::-webkit-details-marker { display: none; }
+.home-v2 {
+  background: #ffffff;
+  color: #14244a;
+  overflow: hidden;
+}
+.home-v2 summary::-webkit-details-marker {
+  display: none;
+}
 
-@keyframes c-spin { to { transform: rotate(360deg); } }
-@keyframes c-ping { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
-@keyframes c-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes c-pop { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
-@keyframes c-eq { from { transform: scaleY(0.18); } to { transform: scaleY(1); } }
-@keyframes c-sweep { from { transform: translateX(0); } to { transform: translateX(100%); } }
-@keyframes c-tick { 0%, 18% { opacity: 0.15; } 30%, 88% { opacity: 1; } 100% { opacity: 0.15; } }
-@keyframes c-draw { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
-@keyframes c-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-@keyframes c-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes c-dash { to { stroke-dashoffset: -32; } }
-@keyframes c-breathe { from { transform: scale(1); } to { transform: scale(1.18); } }
+@keyframes c-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes c-ping {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes c-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes c-pop {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes c-eq {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes c-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes c-tick {
+  0%,
+  18% {
+    opacity: 0.15;
+  }
+  30%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes c-draw {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes c-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+@keyframes c-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes c-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes c-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.18);
+  }
+}
 
-.home-v2 .c-spin { transform-origin: 210px 210px; animation: c-spin 5s linear infinite; }
-.home-v2 .c-blip { transform-box: fill-box; transform-origin: center; animation: c-ping 2.4s ease-out infinite; }
-.home-v2 .o-ring { animation: c-spin 36s linear infinite; }
-.home-v2 .o-rev { animation: c-spin 36s linear infinite reverse; }
-.home-v2 .o-dots { transform-origin: 260px 260px; animation: c-spin 50s linear infinite reverse; }
-.home-v2 .c-rise { animation: c-rise 0.45s both; }
-.home-v2 .c-pop { animation: c-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.home-v2 .c-bob { animation: c-float 2.2s ease-in-out infinite alternate; }
-.home-v2 .c-flow path { fill: none; stroke: #33589a; stroke-width: 2.5; stroke-dasharray: 6 10; animation: c-dash 1s linear infinite; vector-effect: non-scaling-stroke; }
-.home-v2 .c-chip { transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s; }
-.home-v2 .c-chip:hover { transform: translateY(-2px); }
-.home-v2 .c-tile { transition: transform 0.3s, box-shadow 0.3s; }
-.home-v2 a.c-tile:hover { transform: translateY(-6px); box-shadow: 0 22px 44px -24px #33589a; }
-.home-v2 .c-btn { transition: transform 0.2s, box-shadow 0.2s; }
-.home-v2 .c-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px #14244a; }
-.home-v2 .c-faq { border: 2px solid #d3ddf0; transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s; }
-.home-v2 .c-faq:hover { border-color: #33589a; }
-.home-v2 .c-faq[open] { border-color: #33589a; box-shadow: 10px 10px 0 #cfe0fb; transform: translate(-2px, -2px); }
-.home-v2 .c-faq[open] > p { animation: c-rise 0.45s both; }
-.home-v2 .c-faq-i { background: #eef3fb; color: #33589a; transition: transform 0.3s, background 0.3s, color 0.3s; }
-.home-v2 .c-faq[open] .c-faq-i { background: #33589a; color: #ffffff; transform: rotate(45deg); }
-.home-v2 a.text-primary { color: #33589a; }
-.home-v2 a.text-primary:hover { color: #14244a; }
-@media (max-width: 900px) { .home-v2 .c-flow { display: none; } }
-.home-v2 :focus-visible { outline: 3px solid #14244a; outline-offset: 3px; }
+.home-v2 .c-spin {
+  transform-origin: 210px 210px;
+  animation: c-spin 5s linear infinite;
+}
+.home-v2 .c-blip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: c-ping 2.4s ease-out infinite;
+}
+.home-v2 .o-ring {
+  animation: c-spin 36s linear infinite;
+}
+.home-v2 .o-rev {
+  animation: c-spin 36s linear infinite reverse;
+}
+.home-v2 .o-dots {
+  transform-origin: 260px 260px;
+  animation: c-spin 50s linear infinite reverse;
+}
+.home-v2 .c-rise {
+  animation: c-rise 0.45s both;
+}
+.home-v2 .c-pop {
+  animation: c-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.home-v2 .c-bob {
+  animation: c-float 2.2s ease-in-out infinite alternate;
+}
+.home-v2 .c-flow path {
+  fill: none;
+  stroke: #33589a;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 10;
+  animation: c-dash 1s linear infinite;
+  vector-effect: non-scaling-stroke;
+}
+.home-v2 .c-chip {
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.home-v2 .c-chip:hover {
+  transform: translateY(-2px);
+}
+.home-v2 .c-tile {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.home-v2 a.c-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -24px #33589a;
+}
+.home-v2 .c-btn {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.home-v2 .c-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px #14244a;
+}
+.home-v2 .c-faq {
+  border: 2px solid #d3ddf0;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.home-v2 .c-faq:hover {
+  border-color: #33589a;
+}
+.home-v2 .c-faq[open] {
+  border-color: #33589a;
+  box-shadow: 10px 10px 0 #cfe0fb;
+  transform: translate(-2px, -2px);
+}
+.home-v2 .c-faq[open] > p {
+  animation: c-rise 0.45s both;
+}
+.home-v2 .c-faq-i {
+  background: #eef3fb;
+  color: #33589a;
+  transition:
+    transform 0.3s,
+    background 0.3s,
+    color 0.3s;
+}
+.home-v2 .c-faq[open] .c-faq-i {
+  background: #33589a;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+.home-v2 a.text-primary {
+  color: #33589a;
+}
+.home-v2 a.text-primary:hover {
+  color: #14244a;
+}
+@media (max-width: 900px) {
+  .home-v2 .c-flow {
+    display: none;
+  }
+}
+.home-v2 :focus-visible {
+  outline: 3px solid #14244a;
+  outline-offset: 3px;
+}
 
 @supports (animation-timeline: view()) {
-  .home-v2 .c-rev { animation: c-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .home-v2 .c-rev {
+    animation: c-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-v2 *, .home-v2 *::before, .home-v2 *::after { animation: none !important; transition: none !important; }
+  .home-v2 *,
+  .home-v2 *::before,
+  .home-v2 *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

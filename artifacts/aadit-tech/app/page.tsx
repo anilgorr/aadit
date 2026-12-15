@@ -9,10 +9,24 @@ import { Manrope } from 'next/font/google'
 import '../styles/home.css'
 import { HomeTop } from '@/components/home/home-top'
 import { HomeStats, HomeSteps } from '@/components/home/home-motion'
-import { HomeLogos, HomeTakeaways, HomeReasons, HomeServices, HomePartner, HomeIndustries, HomeFaq, HomeCta } from '@/components/home/home-sections'
+import {
+  HomeLogos,
+  HomeTakeaways,
+  HomeReasons,
+  HomeServices,
+  HomePartner,
+  HomeIndustries,
+  HomeFaq,
+  HomeCta,
+} from '@/components/home/home-sections'
 
 // Display face for the homepage headings; body text stays on the site font.
-const manrope = Manrope({ subsets: ['latin'], weight: ['600', '800'], variable: '--font-manrope', display: 'swap' })
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['600', '800'],
+  variable: '--font-manrope',
+  display: 'swap',
+})
 
 export const metadata: Metadata = buildMetadata({
   path: '/',
@@ -27,9 +41,9 @@ export default function Home() {
       <JsonLd
         data={{
           ...webPageSchema({
-          path: '/',
-          name: home.heading,
-          description: home.intro,
+            path: '/',
+            name: home.heading,
+            description: home.intro,
           }),
           dateModified: home.updatedAt,
         }}
