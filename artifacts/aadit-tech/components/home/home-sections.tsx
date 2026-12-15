@@ -222,6 +222,77 @@ const PRACTICES = [
   { title: 'Managed IT services', href: '/it-managed-services', cta: 'Explore managed IT' },
 ] as const
 
+const PRACTICE_TONES = [
+  { bg: '#33589A', fg: '#FFFFFF', sub: '#E6EEFB', btnBg: '#FFFFFF', btnFg: '#14244A' },
+  { bg: '#14244A', fg: '#FFFFFF', sub: '#D6E0F3', btnBg: '#FFFFFF', btnFg: '#14244A' },
+  { bg: '#CFE0FB', fg: '#14244A', sub: '#22345F', btnBg: '#14244A', btnFg: '#FFFFFF' },
+] as const
+
+/** Small looping graphic in each practice header: monitoring bars, an audit checklist, an uptime line. */
+function PracticeGraphic({ kind }: { kind: number }) {
+  if (kind === 0)
+    return (
+      <div
+        aria-hidden="true"
+        style={{ height: '56px', display: 'flex', alignItems: 'flex-end', gap: '6px' }}
+      >
+        {[0.9, 1.2, 0.8, 1.1, 1, 0.85, 1.15].map((t, i) => (
+          <span
+            key={i}
+            style={{
+              width: '9px',
+              height: '56px',
+              borderRadius: '4px',
+              background: 'currentColor',
+              transformOrigin: 'bottom',
+              animation: `c-eq ${t}s ease-in-out ${(i * 0.12).toFixed(2)}s infinite alternate`,
+            }}
+          />
+        ))}
+      </div>
+    )
+  if (kind === 1)
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 56 64"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={{ width: '50px', height: '56px', flex: 'none' }}
+      >
+        <rect x="6" y="4" width="44" height="56" rx="7" />
+        <polyline points="15,20 19,24 26,16" style={{ animation: 'c-tick 4.5s infinite' }} />
+        <polyline points="15,34 19,38 26,30" style={{ animation: 'c-tick 4.5s .9s infinite' }} />
+        <polyline points="15,48 19,52 26,44" style={{ animation: 'c-tick 4.5s 1.8s infinite' }} />
+        <line x1="32" y1="20" x2="42" y2="20" opacity=".5" />
+        <line x1="32" y1="34" x2="42" y2="34" opacity=".5" />
+        <line x1="32" y1="48" x2="42" y2="48" opacity=".5" />
+      </svg>
+    )
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 120 56"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ width: '120px', height: '56px', flex: 'none' }}
+    >
+      <polyline
+        points="2,34 30,34 40,10 52,50 62,34 84,34 92,22 100,42 106,34 118,34"
+        pathLength={520}
+        strokeDasharray="520"
+        style={{ animation: 'c-draw 2.8s linear infinite' }}
+      />
+    </svg>
+  )
+}
+
 export function HomeServices() {
   const bars = BARS
   return (
@@ -545,102 +616,182 @@ export function HomeServices() {
         </Link>
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '16px',
-          paddingTop: '24px',
-        }}
-      >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', paddingTop: '32px' }}>
         {PRACTICES.map((p, n) => {
           const copy = home.sections[p.title]
           const closing = p.title === 'Compliance and audit readiness' ? copy.at(-1) : undefined
           const bullets = closing ? copy.slice(1, -1) : copy.slice(1)
+          const tone = PRACTICE_TONES[n]
           return (
             <div
               key={p.title}
-              style={{
-                background: '#FFFFFF',
-                border: '2px solid #33589A',
-                borderRadius: '26px',
-                padding: '30px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '16px',
-                boxShadow: '12px 12px 0 #CFE0FB',
-              }}
+              style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'stretch' }}
             >
-              <span
-                aria-hidden="true"
-                style={{ fontFamily: MAN, fontWeight: 800, fontSize: '14px', color: '#33589A' }}
-              >
-                {String(n + 1).padStart(2, '0')}
-              </span>
-              <h3
+              <div
                 style={{
-                  margin: 0,
-                  fontFamily: MAN,
-                  fontWeight: 800,
-                  fontSize: '28px',
-                  lineHeight: 1.1,
-                  letterSpacing: '-0.02em',
+                  flex: '1 1 300px',
+                  minWidth: 0,
+                  background: tone.bg,
+                  color: tone.fg,
+                  borderRadius: '28px',
+                  padding: '32px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '18px',
+                  boxShadow: '12px 12px 0 #CFE0FB',
                 }}
               >
-                {p.title}
-              </h3>
-              <p
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '16px',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      fontFamily: MAN,
+                      fontWeight: 800,
+                      fontSize: '64px',
+                      lineHeight: 1,
+                      letterSpacing: '-0.04em',
+                      opacity: 0.35,
+                    }}
+                  >
+                    {String(n + 1).padStart(2, '0')}
+                  </span>
+                  <PracticeGraphic kind={n} />
+                </div>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontFamily: MAN,
+                    fontWeight: 800,
+                    fontSize: 'clamp(28px, 2.6vw, 36px)',
+                    lineHeight: 1.05,
+                    letterSpacing: '-0.03em',
+                  }}
+                >
+                  {p.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.6, color: tone.sub }}>
+                  {copy[0]}
+                </p>
+                <Link
+                  className="c-btn"
+                  href={p.href}
+                  style={{
+                    marginTop: 'auto',
+                    alignSelf: 'flex-start',
+                    background: tone.btnBg,
+                    color: tone.btnFg,
+                    fontWeight: 600,
+                    fontSize: '15px',
+                    padding: '14px 22px',
+                    borderRadius: '999px',
+                    textDecoration: 'none',
+                  }}
+                >
+                  {p.cta} →<span className="sr-only"> services</span>
+                </Link>
+              </div>
+
+              <div
                 style={{
-                  margin: 0,
-                  fontSize: '16px',
-                  lineHeight: 1.6,
-                  color: '#14244A',
-                  fontWeight: 500,
-                }}
-              >
-                {copy[0]}
-              </p>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  margin: 0,
-                  padding: 0,
+                  flex: '3 1 560px',
+                  minWidth: 0,
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px',
-                  fontSize: '15px',
-                  lineHeight: 1.6,
-                  color: '#44537A',
-                  flex: 1,
                 }}
               >
-                {bullets.map((text) => (
-                  <li key={text} style={{ borderTop: '1px solid #D3DDF0', paddingTop: '12px' }}>
-                    <HomepageText text={text} />
-                  </li>
-                ))}
-              </ul>
-              {closing && (
-                <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#44537A' }}>
-                  <HomepageText text={closing} />
-                </p>
-              )}
-              <Link
-                className="c-btn"
-                href={p.href}
-                style={{
-                  alignSelf: 'flex-start',
-                  background: '#33589A',
-                  color: '#FFFFFF',
-                  fontWeight: 600,
-                  fontSize: '15px',
-                  padding: '13px 20px',
-                  borderRadius: '999px',
-                  textDecoration: 'none',
-                }}
-              >
-                {p.cta} →<span className="sr-only"> services</span>
-              </Link>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    margin: 0,
+                    padding: 0,
+                    flex: 1,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                    gap: '12px',
+                  }}
+                >
+                  {bullets.map((text, i) => {
+                    const cut = text.indexOf(' — ')
+                    return (
+                      <li
+                        key={text}
+                        className="c-svc"
+                        style={{
+                          background: '#FFFFFF',
+                          border: '1px solid #D3DDF0',
+                          borderRadius: '20px',
+                          padding: '22px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '10px',
+                        }}
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            width: '34px',
+                            height: '34px',
+                            borderRadius: '10px',
+                            background: '#EEF3FB',
+                            color: '#33589A',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontFamily: MAN,
+                            fontWeight: 800,
+                            fontSize: '13px',
+                          }}
+                        >
+                          {n + 1}.{i + 1}
+                        </span>
+                        <h4
+                          className="c-svc-t"
+                          style={{
+                            margin: 0,
+                            fontFamily: MAN,
+                            fontWeight: 800,
+                            fontSize: '18px',
+                            lineHeight: 1.3,
+                            color: '#14244A',
+                          }}
+                        >
+                          <HomepageText text={text.slice(0, cut)} />
+                        </h4>
+                        <span className="sr-only"> — </span>
+                        <p
+                          style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#44537A' }}
+                        >
+                          <HomepageText text={text.slice(cut + 3)} />
+                        </p>
+                      </li>
+                    )
+                  })}
+                </ul>
+                {closing && (
+                  <p
+                    style={{
+                      margin: 0,
+                      background: '#EEF3FB',
+                      borderRadius: '16px',
+                      padding: '16px 22px',
+                      fontSize: '15px',
+                      lineHeight: 1.6,
+                      color: '#14244A',
+                      fontWeight: 500,
+                    }}
+                  >
+                    <HomepageText text={closing} />
+                  </p>
+                )}
+              </div>
             </div>
           )
         })}
