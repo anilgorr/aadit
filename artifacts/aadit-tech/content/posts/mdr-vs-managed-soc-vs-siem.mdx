@@ -1,0 +1,164 @@
+---
+title: "MDR vs Managed SOC vs SIEM: Choosing the Right Detection Model"
+seoTitle: "MDR vs Managed SOC vs SIEM: Which Detection Model?"
+description: "MDR, managed SOC and SIEM compared — what each delivers, what each costs you in internal effort, and how to choose for your team size."
+slug: mdr-vs-managed-soc-vs-siem
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "SOC"
+---
+A SIEM is a product, a managed SOC is a service, and MDR is a service with a narrower scope. Comparing them as though they were three competing purchases is the most common mistake in this decision — and it is why organisations end up buying a platform nobody watches.
+
+## Key takeaways
+
+  - A SIEM is a product, a managed SOC is a service, and MDR is a service with a narrower scope. Comparing them directly is the most common buyer mistake.
+  - Buying a SIEM without analysts produces alerts nobody triages, which is worse than no SIEM because it creates a false sense of coverage.
+  - MDR typically focuses on endpoint and identity telemetry. A managed SOC covers the broader estate including network, cloud and applications.
+  - The real question is not which technology is best but how much detection and response work your own team can sustain at 2am.
+  - Regulatory reporting windows, such as the six-hour rule applying across CERT-In, RBI and SEBI CSCRF, usually settle the decision on their own.
+  - Ask any provider for contracted detection and response times in writing. Without them you are buying monitoring, not security.
+
+## What is the difference between MDR, managed SOC and SIEM?
+
+|                   | SIEM                                  | MDR                                          | Managed SOC                                                        |
+| ----------------- | ------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| What it is        | A software platform                   | A managed service                            | A managed service                                                  |
+| What you get      | Log collection, correlation, alerting | Detection and response, usually endpoint-led | 24/7 monitoring, triage, investigation, response across the estate |
+| Who operates it   | You                                   | The provider                                 | The provider                                                       |
+| Typical telemetry | Whatever you feed it                  | Endpoint, identity, sometimes network        | Endpoint, identity, network, cloud, applications, SaaS             |
+| Analysts included | No                                    | Yes                                          | Yes                                                                |
+| Response actions  | None by itself                        | Contained scope, often endpoint isolation    | Broader, defined in the service agreement                          |
+| You still need    | Analysts, engineers, tuning           | Coverage for non-endpoint telemetry          | Internal incident ownership                                        |
+
+The distinction that matters: **a SIEM produces alerts; the other two produce decisions.** An alert is only valuable if someone competent looks at it quickly.
+
+## What does a SIEM actually do on its own?
+
+A SIEM ingests logs from across your environment, normalises them, correlates events against rules, and raises alerts. Modern platforms add behavioural analytics and threat intelligence enrichment.
+
+What a SIEM does not do:
+
+  - Decide whether an alert matters
+  - Investigate what happened before and after
+  - Contain anything
+  - Notify your regulator
+  - Tune itself as your environment changes
+
+A SIEM is genuinely useful — for an organisation with analysts to operate it. For an organisation without, it reliably produces the worst outcome in security operations: a dashboard nobody looks at, a licence renewal nobody questions, and the belief that monitoring is handled.
+
+The failure mode is specific and predictable. Week one, the SIEM generates 400 alerts a day. The team tunes aggressively to make the volume manageable. Six months later it generates 12 alerts a day, and the tuning that achieved that has suppressed the categories that matter. Nobody notices, because there is no one whose job is to notice.
+
+If you want the underlying concept in more detail, see [what SIEM is](/glossary/siem).
+
+## What does MDR cover, and what does it leave out?
+
+Managed Detection and Response emerged from endpoint detection and response. A provider deploys an agent across your endpoints, monitors the telemetry, investigates detections and can take contained response actions — most commonly isolating a compromised host.
+
+MDR is strong on:
+
+  - Endpoint compromise, malware and ransomware
+  - Identity-based attacks where identity telemetry is in scope
+  - Fast containment on the endpoint
+  - Predictable per-endpoint pricing
+
+MDR is typically weaker on, or silent about:
+
+  - Network telemetry that never touches a managed endpoint
+  - Cloud control plane activity — a misconfigured storage bucket, an IAM policy change
+  - Application-layer attacks against your own software
+  - SaaS platforms outside the agent’s reach
+  - Operational technology and unmanaged devices
+
+The gap is widening rather than narrowing, because an increasing share of the attack surface sits in places an endpoint agent cannot see. An attacker who obtains cloud credentials from a developer’s leaked token and accesses your data through the cloud API never touches an endpoint.
+
+Ask any MDR provider one question: if an attacker compromises our cloud environment without touching an endpoint, do you see it? The answer defines the service.
+
+## What does a managed SOC add?
+
+A managed SOC extends coverage across the estate and takes on the full detection and response workflow: continuous monitoring, triage, investigation, escalation, response and reporting.
+
+The practical additions over MDR:
+
+  - **Broader telemetry.** Network, cloud control plane, applications, SaaS, identity, endpoint.
+  - **Investigation depth.** Correlating across sources to reconstruct a sequence, rather than responding to a single detection.
+  - **Regulatory reporting support.** Producing the detail your incident report needs within the window.
+  - **Threat hunting.** Proactively looking for what the rules did not catch.
+  - **Tuning as an ongoing service.** Detection logic maintained as your environment changes.
+
+The trade-off is cost and onboarding effort. A managed SOC requires log sources to be connected and understood, which takes weeks rather than days.
+
+Aadit provides [managed SOC services](/cybersecurity/managed-soc) covering the full estate, and [SOC as a service](/cybersecurity/soc-as-a-service) where you want to retain more of the response workflow internally.
+
+## Which model fits which size of organisation?
+
+| Situation                                           | Usually the right fit                                        |
+| --------------------------------------------------- | ------------------------------------------------------------ |
+| No dedicated security staff, under 200 endpoints    | MDR, or managed SOC if cloud is significant                  |
+| Small security team, business hours only, regulated | Managed SOC                                                  |
+| Mature security team with 24/7 capacity             | SIEM operated in-house, possibly with MDR for endpoint depth |
+| Heavy cloud footprint, few traditional endpoints    | Managed SOC — MDR will miss most of the estate               |
+| Regulated entity with a six-hour reporting duty     | Managed SOC                                                  |
+| Need to satisfy SEBI CSCRF SOC requirements         | Managed SOC or an M-SOC subscription                         |
+
+The honest test is not organisational size. It is this: **if an alert fires at 2am on a Sunday, who looks at it, within how long, and what are they authorised to do?**
+
+If the answer is “it waits until Monday”, no platform purchase fixes that. Running genuine 24/7 coverage internally requires analyst headcount across at least three shifts, plus cover for leave and attrition — which is why most organisations below a few hundred staff outsource it.
+
+## How do compliance reporting windows affect the choice?
+
+Decisively, for regulated entities.
+
+Indian regulation converges on a six-hour incident reporting window. The CERT-In Directions have required it of all Indian organisations since 2022. The RBI’s 2026 Directions apply it to regulated financial entities. SEBI CSCRF applies it across all tiers.
+
+Six hours from detection is arithmetically incompatible with business-hours monitoring. A business-hours function covers roughly 45 of 168 hours in a week. An incident beginning on a Friday evening is discovered on Monday morning — around 60 hours later, ten times outside the window.
+
+SEBI CSCRF goes further and makes it structural: small-size and self-certification regulated entities must either operate their own SOC or subscribe to a market SOC. The obligation is explicit, not implied.
+
+For regulated entities the detection model is therefore not really a technology choice. It is a compliance requirement that a particular technology model happens to satisfy.
+
+## What should you ask a provider before signing?
+
+| Question                                                   | Why it matters                                                                   |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| What is the contracted mean time to detect and to respond? | Without numbers in the contract, you have bought monitoring, not a service level |
+| Which log sources are included, and which cost extra?      | Cloud and SaaS sources are frequently excluded from the base price               |
+| What response actions can you take without calling us?     | Determines whether containment happens at 3am or at 9am                          |
+| Who triages at 3am on a public holiday?                    | Some “24/7” services are a follow-the-sun rota; others are an on-call phone      |
+| How is detection logic tuned, and how often?               | Untuned detection degrades within months                                         |
+| Will you produce the regulatory incident report?           | Critical for six-hour reporting                                                  |
+| What happens at contract end?                              | Whether detection content and historical data are portable                       |
+| Can we see a redacted sample incident report?              | The clearest signal of investigation quality available before signing            |
+
+The last one is the most useful. A sample report shows whether the provider reconstructs what happened or simply forwards an alert with a severity label.
+
+Aadit provides [managed SOC services](/cybersecurity/managed-soc) and [incident response](/cybersecurity/incident-response) for organisations across India, built around the six-hour reporting windows Indian regulation requires.
+
+## Frequently asked questions
+
+### What is the difference between MDR and a managed SOC?
+
+MDR is typically endpoint and identity focused, delivering detection and contained response on those surfaces. A managed SOC covers the broader estate including network, cloud, applications and SaaS, and takes on the full investigation and reporting workflow.
+
+### Do I need a SIEM if I have a managed SOC?
+
+Usually the SOC provider operates a SIEM as part of the service, either theirs or yours. You need the capability, not necessarily your own licence.
+
+### Is MDR enough for compliance?
+
+It depends on the framework and your estate. For organisations with significant cloud or application attack surface, MDR alone commonly leaves gaps a regulator would question. SEBI CSCRF explicitly requires a SOC or M-SOC for some categories.
+
+### Can a small team run its own SIEM?
+
+It can own one, but it cannot provide 24/7 triage. Running continuous coverage requires analyst capacity across at least three shifts. A small team operating a SIEM is realistically buying business-hours monitoring.
+
+### What is the difference between a SOC and SOC 2?
+
+Completely different things that share an acronym. A security operations center is a team monitoring for threats. SOC 2 is an audit report on an organisation’s controls. See [what a security operations center is](/glossary/soc) for the distinction.
+
+### How long does managed SOC onboarding take?
+
+Typically four to eight weeks, depending on how many log sources are connected and how well documented the environment is.

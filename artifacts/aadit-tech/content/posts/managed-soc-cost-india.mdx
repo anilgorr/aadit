@@ -1,0 +1,183 @@
+---
+title: "Managed SOC Pricing in India: Cost Models Explained"
+seoTitle: "Managed SOC Cost in India: Pricing Models Explained"
+description: "What a managed SOC costs in India — per-device, per-user and log-volume pricing models compared, plus the costs vendors leave out of the quote."
+slug: managed-soc-cost-india
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "SOC"
+---
+Managed SOC in India is priced on one of three models — per device, per user, or by log volume — and the same environment can produce quotes differing by a factor of three depending on which model a vendor uses. The model matters more than the headline rate, because it determines what happens to your bill as you grow.
+
+## Key takeaways
+
+  - Managed SOC is usually priced per device, per user or by log volume, and the three models produce very different totals for the same estate.
+  - Log-volume pricing can rise sharply as you add cloud and SaaS sources, so model your expected growth before signing a multi-year term.
+  - Building an in-house SOC requires continuous coverage across at least three shifts, which is why most mid-sized organisations outsource it.
+  - Check whether incident response is included or billed separately. This is the most common gap between a quote and the real cost.
+  - Ask for contracted detection and response times in writing. Without them you are buying monitoring, not a service level.
+  - Onboarding is a real cost in both money and internal effort, and it is frequently quoted separately or not at all.
+
+## How much does a managed SOC cost in India?
+
+Managed SOC is a subscription, normally billed monthly or annually with a one to three year term, plus a one-off onboarding charge.
+
+The total depends almost entirely on scope and model, not on a published rate card. Two organisations of the same headcount can receive quotes that differ substantially because one has 40 cloud accounts and the other has a single on-premise data centre.
+
+What drives the number:
+
+  - **Number of endpoints, servers and network devices** in scope
+  - **Number of users**, where the model is per-user
+  - **Log volume**, usually measured in gigabytes per day or events per second
+  - **Number and type of log sources** — cloud control planes and SaaS platforms cost more to integrate than a firewall
+  - **Service tier** — business hours versus genuine 24/7
+  - **Response scope** — monitor and alert only, versus monitor and contain
+  - **Compliance reporting** — whether the provider produces regulatory incident reports
+
+Before comparing any two quotes, establish which model each uses. A per-device quote and a log-volume quote are not comparable until normalised against your actual environment.
+
+## What are the three common pricing models?
+
+### Per device or per endpoint
+
+You pay a monthly fee for each monitored asset — endpoints, servers, firewalls, network devices.
+
+**Advantages:** predictable, easy to budget, easy to compare between vendors. Costs scale with something you control.
+
+**Watch for:** which asset types count. Some providers count a virtual machine the same as a laptop; others price servers at a multiple. Cloud workloads that scale automatically can be counted in ways that surprise you at renewal.
+
+**Best fit:** organisations with a stable, mostly traditional estate.
+
+### Per user
+
+You pay per employee or per identity, regardless of how many devices each person uses.
+
+**Advantages:** very predictable. Scales with headcount, which finance teams forecast anyway. Handles multi-device users well.
+
+**Watch for:** how non-human identities are counted — service accounts, API keys, machine identities. In a cloud-heavy environment these can outnumber humans considerably.
+
+**Best fit:** organisations with many devices per person and a stable server estate.
+
+### Log volume
+
+You pay by the data ingested, usually in gigabytes per day.
+
+**Advantages:** aligns cost with the work actually done. Efficient for organisations with few, high-value log sources.
+
+**Watch for:** this is the model with the most unpleasant surprises. Log volume grows faster than almost any other measure, especially when cloud and SaaS sources are added. An organisation that signs at 20 GB per day and reaches 60 GB eighteen months later, through entirely normal growth, faces a bill it never modelled.
+
+It also creates a perverse incentive: teams start excluding log sources to control cost, which degrades detection coverage in exactly the places that were added most recently and are least understood.
+
+**Best fit:** organisations with mature logging practices and a good handle on volume growth. If you choose this model, negotiate a volume band with defined overage pricing rather than a pure per-gigabyte rate.
+
+| Model      | Predictability | Risk                          | Best for                            |
+| ---------- | -------------- | ----------------------------- | ----------------------------------- |
+| Per device | High           | Asset-type definitions        | Stable traditional estates          |
+| Per user   | High           | Non-human identity counting   | Multi-device workforces             |
+| Log volume | Low            | Growth-driven cost escalation | Mature logging, forecastable volume |
+
+## What is included in a standard managed SOC contract?
+
+A reasonable baseline service covers:
+
+  - **24/7 monitoring** of agreed log sources
+  - **Alert triage** by analysts, with false positives filtered out
+  - **Investigation** of escalated alerts to establish what happened
+  - **Escalation** to your team against an agreed contact process
+  - **Defined response actions**, such as endpoint isolation
+  - **Monthly reporting** on incidents, trends and service levels
+  - **Detection tuning** as your environment changes
+  - **Threat intelligence** enrichment
+
+Aadit’s [managed SOC services](/cybersecurity/managed-soc) cover these as standard, with [SOC as a service](/cybersecurity/soc-as-a-service) available where you want to keep more of the response workflow in-house.
+
+## What is usually excluded?
+
+This section determines whether your quote reflects your actual cost. In rough order of how often it catches organisations out:
+
+**Incident response.** Monitoring and detection are included; the forensic investigation and remediation after a confirmed breach frequently are not. Ask explicitly: when something real happens, does the retainer cover the response, or does a separate engagement begin? Dedicated [incident response](/cybersecurity/incident-response) support is often a separate line and should be budgeted as one.
+
+**Onboarding and integration.** Connecting log sources, building detection content and tuning takes four to eight weeks of effort. Some providers absorb it; most charge a one-off fee; a few understate it and recover the cost through change requests.
+
+**Additional log sources.** The base price usually covers a defined list. Adding a new cloud account, a SaaS platform or an OT segment often costs extra.
+
+**Log storage beyond the included retention.** The CERT-In Directions require 180 days of rolling logs. Check whether the quoted retention meets that, because extending it is a common uplift.
+
+**Compliance reporting.** Producing a CERT-In or RBI incident report within the window may be a premium service rather than standard.
+
+**Threat hunting.** Proactive hunting is often a separate tier from reactive monitoring. SEBI CSCRF requires quarterly threat hunting for MIIs and Qualified REs, so regulated entities should confirm it is in scope.
+
+**Out-of-hours escalation.** Some services marketed as 24/7 provide 24/7 *monitoring* but business-hours *escalation*. These are very different products. Ask what happens at 3am on a public holiday, and get the answer in the contract.
+
+## How does managed SOC compare with building in-house?
+
+The comparison organisations usually make — subscription cost versus a couple of analyst salaries — understates the in-house figure substantially, because it omits what continuous coverage actually requires.
+
+| Component                           | In-house                                                | Managed                              |
+| ----------------------------------- | ------------------------------------------------------- | ------------------------------------ |
+| Analyst coverage for genuine 24/7   | Minimum 5–6 analysts across shifts, leave and attrition | Included                             |
+| SIEM platform licence               | Yours                                                   | Usually included                     |
+| Log storage and retention           | Yours                                                   | Usually included to a defined period |
+| Detection engineering               | Dedicated capability                                    | Included                             |
+| Threat intelligence feeds           | Separate subscriptions                                  | Usually included                     |
+| Tooling integration and maintenance | Ongoing engineering                                     | Included                             |
+| Recruitment and retention           | Continuous, in a tight market                           | Provider’s problem                   |
+| Time to operational capability      | 9–18 months                                             | 4–8 weeks                            |
+
+The analyst headcount is the figure that decides it. Covering 168 hours a week with no single points of failure, allowing for leave, sickness, training and attrition, takes five to six analysts minimum. Below roughly 1,000 employees, that cost is very difficult to justify against a subscription.
+
+The other consideration is time. An in-house SOC takes nine to eighteen months to reach genuine operational capability. If a regulator already requires a six-hour reporting capability, that timeline is not available.
+
+The hybrid model suits larger organisations: an internal team covering business hours and owning context, with a provider covering nights, weekends and surge capacity.
+
+## What SLAs should you require?
+
+Insist on numbers in the contract, not adjectives in the proposal.
+
+| Metric               | What to ask for                                                    |
+| -------------------- | ------------------------------------------------------------------ |
+| Mean time to detect  | A contracted figure, measured from log arrival to alert            |
+| Mean time to triage  | Typically 15 minutes for critical severity                         |
+| Mean time to respond | Defined per severity, with the response actions listed             |
+| Escalation timeline  | Who is contacted, within how long, and the fallback if unreachable |
+| Reporting turnaround | Especially for regulatory incident reports                         |
+| Service availability | Platform uptime, with credits                                      |
+| False positive rate  | A target, with a review mechanism if exceeded                      |
+
+The last one is unusual to ask for and worth asking anyway. A service that escalates everything is technically meeting its triage SLA while providing no value, and the false positive rate is the only metric that surfaces it.
+
+Aadit provides [managed SOC services in India](/cybersecurity/managed-soc) with transparent scoping and contracted service levels, and [SOC as a service](/cybersecurity/soc-as-a-service) for organisations retaining part of the response workflow.
+
+## Frequently asked questions
+
+### How much does a managed SOC cost in India?
+
+It depends on the pricing model and scope. Cost is driven by the number of monitored assets or users, the volume of logs ingested, the number and type of log sources, and whether the service is business hours or genuine 24/7. Establish which model a vendor uses before comparing quotes.
+
+### What is the most common managed SOC pricing model?
+
+Per device and per user are the most predictable and most common. Log volume pricing is used where organisations have mature logging practices, but it carries the most risk of cost escalation as cloud and SaaS sources are added.
+
+### Is incident response included in managed SOC pricing?
+
+Often not. Monitoring, triage and investigation are usually included; forensic investigation and remediation after a confirmed breach are frequently a separate engagement. Confirm this explicitly before signing.
+
+### How long does it take to onboard a managed SOC?
+
+Typically four to eight weeks, depending on the number of log sources and how well documented the environment is.
+
+### Is a managed SOC cheaper than building one in-house?
+
+For most organisations below roughly 1,000 employees, yes. Genuine 24/7 coverage requires five to six analysts across shifts before counting platform, storage and tooling costs.
+
+### Does a managed SOC satisfy SEBI CSCRF requirements?
+
+Small-size and self-certification regulated entities must operate their own SOC or subscribe to a market SOC. Confirm with the provider that the service meets the specific obligations for your entity category.
+
+### What log retention should we ask for?
+
+At least 180 days of rolling logs to meet the CERT-In Directions. Some frameworks and investigations benefit from longer, so check what the base price includes.

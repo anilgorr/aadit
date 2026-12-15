@@ -1,0 +1,182 @@
+---
+title: "Cyber Insurance in India: What Underwriters Ask For"
+seoTitle: "Cyber Insurance in India: What Underwriters Ask For"
+description: "What Indian cyber insurance underwriters require before quoting — VAPT evidence, MFA, backups, an ISMS — and how controls affect your premium."
+slug: cyber-insurance-india-requirements
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "Compliance"
+---
+Cyber insurance underwriters in India now require evidence of specific controls before they will quote: multi-factor authentication, tested and isolated backups, endpoint detection, and recent penetration testing. The proposal form has stopped being a formality — the answers determine the premium, and in some cases whether cover is offered at all.
+
+## Key takeaways
+
+  - Underwriters now require evidence of specific controls before quoting, not just a completed proposal form.
+  - Multi-factor authentication, tested backups, endpoint detection and recent penetration testing are the four controls most consistently required.
+  - Answers on the proposal form are warranties. An inaccurate answer can void a claim entirely.
+  - Demonstrable controls reduce the premium, so the security investment partly pays for itself through the policy.
+  - Cover excludes more than most buyers expect, including unpatched known vulnerabilities in some policies.
+  - Insurance transfers financial loss. It does not transfer regulatory liability under the DPDP Act or the CERT-In Directions.
+
+## What does cyber insurance cover in India?
+
+Cyber policies vary considerably between insurers, but most cover two broad categories.
+
+**First-party losses — your own costs:**
+
+  - Incident response and forensic investigation
+  - Data restoration and system recovery
+  - Business interruption from a cyber event
+  - Cyber extortion, including ransom payment in some policies
+  - Notification costs to affected individuals and regulators
+  - Crisis management and public relations
+
+**Third-party liabilities — claims against you:**
+
+  - Claims from customers or partners whose data was compromised
+  - Regulatory defence costs
+  - Media liability
+  - Costs arising from a breach at your service provider
+
+Two points buyers consistently misunderstand.
+
+**Regulatory fines are often excluded or narrowly covered.** A DPDP penalty of up to ₹250 crore is unlikely to be fully insurable. Policies more commonly cover the cost of *defending* a regulatory action than the penalty itself. Read this clause specifically.
+
+**Insurance does not transfer regulatory liability.** The obligation to report to CERT-In within six hours remains yours. The obligation to notify the Data Protection Board remains yours. A policy pays for the consequences; it does not discharge the duties.
+
+## What do underwriters ask for before quoting?
+
+The Indian cyber insurance market has hardened considerably. Where a proposal form once asked a dozen general questions, underwriters now ask for specific controls and evidence.
+
+The controls most consistently required:
+
+| Control                         | What underwriters want to see                                                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Multi-factor authentication     | On remote access, email, privileged accounts and cloud admin consoles. Frequently a condition of cover rather than a rating factor |
+| Backups                         | Tested, isolated or immutable, and separated from the production domain                                                            |
+| Endpoint detection and response | Deployed across the estate, not just on servers                                                                                    |
+| Penetration testing             | Recent, independent, with evidence of remediation                                                                                  |
+| Patch management                | A defined process with timelines, and evidence it operates                                                                         |
+| Privileged access management    | Administrative access controlled and reviewed                                                                                      |
+| Email security                  | Filtering, anti-phishing and authentication records                                                                                |
+| Security awareness training     | Delivered, with completion records                                                                                                 |
+| Incident response plan          | Documented, and ideally tested                                                                                                     |
+| Network segmentation            | Particularly separating critical systems and backups                                                                               |
+| Logging and monitoring          | With retention, and someone reviewing it                                                                                           |
+| Vendor management               | Security assessment of critical third parties                                                                                      |
+
+MFA is now close to a hard requirement across the market. An organisation without MFA on remote access and privileged accounts may find quotes unavailable rather than merely expensive.
+
+## Why do insurers want VAPT evidence?
+
+Because it is the only independent evidence of security posture that an underwriter can read.
+
+Everything else on a proposal form is self-declared. “We patch promptly” and “access is controlled” are assertions. A penetration test report from an independent firm is a third party’s assessment of what an attacker could actually achieve.
+
+Underwriters look for three things in it:
+
+1.  **Recency.** A test from two years ago describes an environment that no longer exists. Most want testing within the last twelve months.
+2.  **Scope.** A test covering one of eleven applications tells them about one application. Scope is the section they read first.
+3.  **Remediation evidence.** A report full of unremediated critical findings is worse than no report, because it documents that you knew and did not act. The retest report is what turns a test into a positive underwriting signal.
+
+That third point is worth dwelling on. Disclosing a penetration test with open critical findings gives an insurer a documented record of known, unaddressed risk — which can affect both the premium and a future claim. Remediate and retest before submitting.
+
+Aadit provides [VAPT services](/cybersecurity/vapt) with retest and revalidation included, which is the form underwriters and auditors both expect. You can see how findings are presented in a [sample VAPT report](/resources/vapt-report-sample).
+
+## Which controls reduce your premium?
+
+Broadly, the controls that reduce the insurer’s expected loss:
+
+| Control                       | Why it matters to the insurer                                       |
+| ----------------------------- | ------------------------------------------------------------------- |
+| MFA everywhere                | Credential compromise is the most common initial access route       |
+| Immutable, tested backups     | Directly reduces ransomware severity and business interruption cost |
+| EDR with 24/7 monitoring      | Reduces dwell time, and dwell time drives claim size                |
+| Network segmentation          | Limits blast radius and therefore total loss                        |
+| Tested incident response plan | Faster response means lower cost                                    |
+| ISO 27001 certification       | Independent evidence of a functioning management system             |
+| Privileged access management  | Limits what a compromised account can do                            |
+
+Monitoring deserves particular attention because of how it affects claim size rather than claim frequency. An intrusion detected in hours costs a fraction of one detected in weeks, and insurers price that difference. A [managed SOC](/cybersecurity/managed-soc) is one of the few controls that measurably reduces severity rather than just likelihood.
+
+[ISO 27001 certification](/compliance/iso-27001) is viewed favourably across the market because it provides independent evidence that a management system exists and is audited annually. It is not a substitute for the specific technical controls, but it supports the whole submission.
+
+## What voids a claim?
+
+This is the section buyers skip and later regret.
+
+**Inaccurate proposal form answers.** Answers are typically warranties. If you declared MFA on all remote access and a claim investigation finds a system without it, the insurer may decline the claim — including where the exposed system had nothing to do with the incident. Verify every answer technically before signing. Do not let a proposal form be completed from memory.
+
+**Failure to maintain declared controls.** Cover is conditional on controls remaining in place. Letting EDR lapse on a subset of machines, or disabling MFA for a project, can breach the policy.
+
+**Late notification.** Policies have notification requirements, often shorter than people assume. Missing them can prejudice the claim.
+
+**Unpatched known vulnerabilities.** Some policies exclude losses from vulnerabilities with a patch available beyond a defined period. Read this clause carefully.
+
+**Unencrypted data.** Some policies limit cover for breaches of data that was not encrypted at rest.
+
+**Prior knowledge.** Losses from incidents or weaknesses known before inception are generally excluded. A penetration test with open criticals, disclosed at inception, can fall here.
+
+**Acts of war or state actors.** Exclusions in this area have tightened considerably and attribution is contested. Understand how your policy words it.
+
+The common thread is that cyber insurance is a conditional product. The insurer is pricing a declared control environment, and the claim is assessed against whether that environment actually existed.
+
+## How does an ISMS affect underwriting?
+
+Favourably, for reasons that go beyond the certificate.
+
+An organisation running a genuine ISMS produces, as routine output, most of what an underwriter asks for: a risk register, documented policies, access review records, internal audit reports, management review minutes, incident records, and vendor assessments.
+
+Without an ISMS, each of these has to be assembled specially for the proposal, and gaps surface under questioning. With one, the submission is a collation exercise.
+
+There is a second effect at claim time. If an insurer investigates a claim and asks whether you maintained the controls you declared, an ISMS produces dated evidence that you did. That is a materially stronger position than asserting it after the fact.
+
+## What should you do before approaching the market?
+
+A sensible sequence, starting roughly three months before renewal:
+
+1.  **Run a gap assessment** against the control list above. Find out what you would have to declare before an underwriter asks.
+2.  **Close the hard requirements first** — MFA, backup isolation and testing, EDR coverage. These are the ones that determine whether you get quotes at all.
+3.  **Run a penetration test**, remediate the findings, and obtain the retest report. Budget time for remediation, not just testing.
+4.  **Document the incident response plan** and run a tabletop exercise. Both are asked about.
+5.  **Verify every proposal form answer technically.** Have someone check that the control is actually in place everywhere you are about to say it is.
+6.  **Assemble the evidence pack** — test reports, training records, policy documents, certificates.
+7.  **Approach the market with a broker** who understands cyber. A well-presented submission with evidence attached gets better terms than a bare proposal form.
+
+The work in steps 1 to 4 is security improvement you would want regardless. The insurance process simply forces a deadline and attaches a price to not doing it.
+
+Aadit Technologies provides [VAPT services](/cybersecurity/vapt), [risk assessment](/cybersecurity/risk-assessment) and [ISO 27001 certification](/compliance/iso-27001) support for organisations preparing for cyber insurance renewal.
+
+## Frequently asked questions
+
+### Is cyber insurance mandatory in India?
+
+No. It is not a legal requirement, though some contracts and some regulated relationships require it.
+
+### What do cyber insurance underwriters require?
+
+Most consistently: multi-factor authentication on remote access and privileged accounts, tested and isolated backups, endpoint detection and response, recent independent penetration testing with remediation evidence, a documented incident response plan, and security awareness training records.
+
+### Does cyber insurance cover DPDP penalties?
+
+Usually not in full. Regulatory fines are commonly excluded or narrowly covered. Policies more often cover the cost of defending a regulatory action than the penalty itself. Check the specific wording.
+
+### Do we need a penetration test for cyber insurance?
+
+Most underwriters expect recent independent testing. Testing within the last twelve months, with evidence that findings were remediated and retested, is the standard expectation.
+
+### Can an insurer refuse a claim because of a wrong proposal form answer?
+
+Yes. Proposal form answers are typically warranties, and an inaccurate answer can void a claim even where it was not connected to the incident causing the loss.
+
+### Does ISO 27001 reduce cyber insurance premiums?
+
+It is generally viewed favourably because it provides independently audited evidence of a functioning management system. It supports the submission rather than replacing the specific technical control requirements.
+
+### Does insurance remove our obligation to report to CERT-In?
+
+No. Insurance transfers financial loss. Regulatory reporting duties under the CERT-In Directions and the DPDP Act remain yours.

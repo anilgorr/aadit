@@ -1,0 +1,169 @@
+---
+title: "ISO 27001 vs SOC 2 vs DPDP: Which Does Your Indian Business Actually Need?"
+seoTitle: "ISO 27001 vs SOC 2 vs DPDP: Which Do You Need?"
+description: "ISO 27001, SOC 2 and DPDP compared for Indian businesses — what each covers, who asks for it, and how to sequence them without duplicating work."
+slug: iso-27001-vs-soc2-vs-dpdp-india
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Compliance"
+  - "ISO 27001"
+  - "SOC 2"
+  - "Data Protection"
+---
+DPDP is a legal obligation you cannot opt out of. ISO 27001 and SOC 2 are voluntary frameworks you adopt because customers ask for them. For most Indian businesses the answer is not one of the three — it is all three eventually, built on a single control set, in the order your buyers dictate.
+
+## Key takeaways
+
+  - DPDP is a legal obligation under Indian law. ISO 27001 and SOC 2 are voluntary frameworks adopted in response to customer demand.
+  - SOC 2 is usually requested by North American enterprise buyers. ISO 27001 is recognised more widely across Europe, India, the Middle East and Asia.
+  - ISO 27001 certifies a management system. SOC 2 reports an auditor’s opinion on controls over a period of time. They answer different questions.
+  - A single well-designed control set can serve all three, so the sequencing matters more than the choice.
+  - If a specific customer contract is driving the decision, let that contract decide. Otherwise ISO 27001 first gives the most reusable foundation.
+  - Doing all three as separate programmes costs roughly three times what doing them as one programme costs.
+
+## What is the difference between ISO 27001, SOC 2 and DPDP?
+
+They are three different kinds of thing, which is the first source of confusion.
+
+**ISO 27001** is an international standard for an information security management system. You build an ISMS, an accredited certification body audits it, and you receive a certificate valid for three years with annual surveillance audits. The certificate says a management system exists and works.
+
+**SOC 2** is an attestation report produced by a CPA firm under the AICPA’s Trust Services Criteria. There is no certificate. The output is a report containing an auditor’s opinion on whether your controls were suitably designed, and for a Type II report, whether they operated effectively over a defined period.
+
+**The DPDP Act** is Indian law governing the processing of digital personal data. It is not a framework you choose to adopt. It applies to you, and the Data Protection Board enforces it.
+
+|                     | ISO 27001                     | SOC 2                                                                                  | DPDP Act                             |
+| ------------------- | ----------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
+| What it is          | International standard        | Attestation report                                                                     | Indian law                           |
+| Voluntary           | Yes                           | Yes                                                                                    | No                                   |
+| Output              | Certificate, 3-year cycle     | Report, typically annual                                                               | Compliance, no artefact              |
+| Assessed by         | Accredited certification body | CPA firm                                                                               | Data Protection Board on enforcement |
+| Scope               | Information security broadly  | Security, plus optionally availability, confidentiality, processing integrity, privacy | Digital personal data                |
+| Geography           | Global                        | Mostly North America                                                                   | India                                |
+| Failure consequence | No certificate                | Qualified opinion                                                                      | Penalties up to ₹250 crore           |
+
+## Which one do your customers actually ask for?
+
+This usually decides the question, and it is worth answering empirically rather than theoretically. Look at the last ten security questionnaires or vendor assessments you received and count what they asked for.
+
+Broad patterns:
+
+  - **Selling to US enterprises or US-headquartered SaaS companies** — SOC 2 Type II, almost always. Many procurement processes will not progress without it.
+  - **Selling to European, UK, Middle Eastern or Asian enterprises** — ISO 27001, usually.
+  - **Selling to Indian enterprises, especially BFSI** — ISO 27001, often alongside sector-specific requirements.
+  - **Selling to Indian government or PSUs** — ISO 27001, plus CERT-In empanelment expectations for security vendors.
+  - **Processing personal data of individuals in India** — DPDP, whether or not anyone asks.
+
+The last point is the one to internalise. DPDP is not a sales enabler. It is a legal obligation that applies regardless of what your customers request, and the penalties exceed what most organisations would spend on all three programmes combined.
+
+## Which is a legal requirement and which is voluntary?
+
+Only DPDP is law. But “voluntary” overstates how optional the other two are in practice.
+
+An organisation that cannot produce an ISO 27001 certificate or a SOC 2 report is excluded from a growing share of enterprise procurement. The framework is voluntary; the revenue consequence of not having one is not.
+
+There is also an interaction worth understanding. The DPDP Rules require “reasonable security safeguards” without publishing a control checklist. If a breach occurs and the Board assesses whether your safeguards were reasonable, an ISO 27001 certificate and a clean SOC 2 Type II report are among the strongest evidence available. They do not create a safe harbour, but they demonstrate that an independent third party examined your controls and found them working.
+
+This is the strongest practical argument for doing ISO 27001 even with no customer demanding it. [ISO 27001 certification](/compliance/iso-27001) produces the governance evidence that a regulatory review asks for, as a by-product of running the system.
+
+## How much do the control sets overlap?
+
+Substantially. This is the single most useful fact for planning.
+
+| Control area                         | ISO 27001    | SOC 2                        | DPDP                          |
+| ------------------------------------ | ------------ | ---------------------------- | ----------------------------- |
+| Access control and least privilege   | Yes          | Yes                          | Yes                           |
+| Encryption in transit and at rest    | Yes          | Yes                          | Yes                           |
+| Logging and monitoring               | Yes          | Yes                          | Yes                           |
+| Vulnerability management and testing | Yes          | Yes                          | Implied                       |
+| Incident response                    | Yes          | Yes                          | Yes, with notification duties |
+| Vendor and third-party management    | Yes          | Yes                          | Yes, processor contracts      |
+| Change management                    | Yes          | Yes                          | Indirect                      |
+| Business continuity                  | Yes          | Optional criterion           | Indirect                      |
+| Risk assessment                      | Yes, central | Yes                          | Implied                       |
+| Security awareness training          | Yes          | Yes                          | Indirect                      |
+| Data inventory and classification    | Yes          | Partly                       | Yes, central                  |
+| Consent management                   | No           | Only under privacy criterion | Yes, central                  |
+| Data subject rights                  | No           | Only under privacy criterion | Yes, central                  |
+| Retention and erasure                | Yes          | Partly                       | Yes, central                  |
+
+Roughly 70 to 80 per cent of the operational controls serve all three. The divergence is concentrated in two places: DPDP’s consent and data principal rights machinery, which the other two barely touch, and ISO 27001’s management system requirements — risk methodology, Statement of Applicability, internal audit, management review — which SOC 2 does not require in the same form.
+
+The planning implication: build the shared 75 per cent once, as one control set with one evidence repository, then add the framework-specific layers. Organisations that run three separate programmes with three separate owners produce three sets of overlapping evidence and pay for it three times.
+
+## What does each one cost and how long does it take?
+
+|                             | ISO 27001                                   | SOC 2 Type II                                                  | DPDP                                                 |
+| --------------------------- | ------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- |
+| Typical first-time duration | 4 – 9 months                                | 3 – 6 months readiness, plus a 3 – 12 month observation window | 6 – 12 months to operational readiness               |
+| Recurring                   | Annual surveillance, 3-year recertification | Annual report                                                  | Continuous                                           |
+| Main cost drivers           | Scope, number of sites, gap size            | Observation period, number of criteria                         | Data estate size and complexity                      |
+| External party              | Accredited certification body               | CPA firm                                                       | None, unless audited as a significant data fiduciary |
+
+SOC 2 has a structural feature that catches people out: a Type II report covers a period, typically three to twelve months, during which controls must demonstrably operate. You cannot compress that. An organisation told in January that it needs a SOC 2 Type II by March cannot have one, regardless of budget.
+
+ISO 27001 has no equivalent observation window, but the ISMS must be running — with at least one internal audit and one management review completed — before the certification audit.
+
+For budgeting detail see our breakdown of [ISO 27001 certification cost](/compliance/iso-27001/cost).
+
+## In what order should you tackle them?
+
+**If a customer contract names a framework, that framework goes first.** Revenue beats theory. Everything else sequences around it.
+
+Absent that constraint, this order generally produces the least total work:
+
+**1. DPDP first, at least to the inventory stage.** Not because it is the most urgent in practice, but because a data inventory is a prerequisite for the other two and the single most time-consuming task across all three. You cannot classify, protect or report on data you have not located.
+
+**2. ISO 27001 second.** It produces the management system — risk methodology, Statement of Applicability, internal audit, management review — that the other frameworks lean on. It is the most reusable foundation.
+
+**3. SOC 2 third.** With ISO 27001 running, a large share of SOC 2’s Trust Services Criteria are already satisfied. The additional work is mostly evidence formatting and the observation period.
+
+For a side-by-side on the two voluntary frameworks specifically, see [SOC 2 vs ISO 27001](/compare/soc-2-vs-iso-27001).
+
+## What about ISO 42001?
+
+If you build or deploy AI systems, a fourth framework has entered the picture. ISO 42001 specifies an AI management system, structured like ISO 27001 and designed to sit alongside it.
+
+It is not yet a common procurement requirement, but it is moving in that direction for AI vendors, and the DPDP Rules impose algorithmic due diligence obligations on significant data fiduciaries. Organisations already running ISO 27001 will find [ISO 42001 certification](/compliance/iso-42001) considerably less work than those starting cold, because the management system clauses are near-identical.
+
+## A practical decision path
+
+  - **Do you process personal data of people in India?** Then DPDP applies. Start the data inventory now.
+  - **Has a customer asked for SOC 2 in writing?** Start SOC 2 readiness, and note the observation window when you promise a date.
+  - **Has a customer asked for ISO 27001, or are you selling outside North America?** Start ISO 27001.
+  - **Neither, but you sell B2B and expect to be asked?** Start ISO 27001. It is the more widely recognised of the two and the better foundation.
+  - **Do you build or deploy AI systems?** Add ISO 42001 to the roadmap.
+
+Aadit Technologies provides [ISO 27001 certification](/compliance/iso-27001), [SOC 2 compliance services](/compliance/soc2) and [DPDP Act compliance](/compliance/dpdp-act) support, designed to run as a single programme rather than three.
+
+## Frequently asked questions
+
+### Is ISO 27001 better than SOC 2?
+
+Neither is better. They answer different questions for different audiences. ISO 27001 certifies that a management system exists and works. SOC 2 provides an auditor’s opinion on whether specific controls operated effectively over a period. The right one is the one your buyers ask for.
+
+### Can ISO 27001 replace SOC 2?
+
+Not where a customer specifically requires SOC 2. Some will accept ISO 27001 as an alternative; many North American enterprises will not. Ask the customer before assuming.
+
+### Does ISO 27001 make us DPDP compliant?
+
+No. ISO 27001 covers a large part of DPDP’s security safeguards requirement, but not consent management, data principal rights, breach notification duties or the children’s data provisions. It is a strong foundation, not a substitute.
+
+### Which should an Indian SaaS startup do first?
+
+Whichever a paying customer has asked for. If none has, start the DPDP data inventory and ISO 27001 together, since they share the groundwork.
+
+### How long does SOC 2 Type II take?
+
+Three to six months of readiness work, followed by an observation period of three to twelve months during which controls must operate. The observation period cannot be compressed.
+
+### Can we do all three at once?
+
+Yes, and it is usually cheaper than doing them sequentially, provided they run as one programme with one control set and one evidence repository. Running them as three separate projects costs roughly three times as much.
+
+### Does DPDP apply if we only serve business customers?
+
+Yes. Employee data, contact data for individuals at your business customers, and support records all constitute personal data. There is no B2B exemption.
