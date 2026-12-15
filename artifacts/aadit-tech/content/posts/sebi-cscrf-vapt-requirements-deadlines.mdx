@@ -1,0 +1,169 @@
+---
+title: "SEBI CSCRF VAPT Requirements: Who Needs It and By When"
+seoTitle: "SEBI CSCRF VAPT Requirements: Who Needs It and By When"
+description: "SEBI CSCRF VAPT requirements explained — which regulated entities need testing, how often, CERT-In empanelment rules and the audit calendar."
+slug: sebi-cscrf-vapt-requirements-deadlines
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Compliance"
+  - "CSCRF"
+  - "VAPT"
+---
+Under SEBI’s Cybersecurity and Cyber Resilience Framework, every regulated entity must undergo vulnerability assessment and penetration testing conducted by a CERT-In empanelled auditor. Market Infrastructure Institutions test twice a year; all other categories test annually. Testing by an internal team or a non-empanelled vendor does not discharge the obligation.
+
+## Key takeaways
+
+  - CSCRF requires VAPT to be carried out by a CERT-In empanelled auditor. An internal team or a non-empanelled vendor does not satisfy the requirement.
+  - Testing frequency depends on your category: Market Infrastructure Institutions test twice a year, while Qualified, Mid-size, Small-size and Self-certification entities test annually.
+  - The cyber audit is a separate obligation from VAPT, with its own calendar. Meeting one does not discharge the other.
+  - Small-size and Self-certification entities must either operate their own SOC or subscribe to a market SOC.
+  - Reports require IT Committee approval before submission, so committee scheduling belongs in the timeline.
+  - Entities that start testing in the submission month routinely miss the deadline, because remediation and revalidation take longer than the test.
+
+## What does CSCRF require for VAPT?
+
+The Cybersecurity and Cyber Resilience Framework consolidated SEBI’s previous cybersecurity circulars into a single structure covering governance, identification, protection, detection, response and recovery.
+
+For VAPT specifically, CSCRF requires three things:
+
+1.  **Testing at a defined frequency**, which varies by entity category.
+2.  **Testing by a CERT-In empanelled information security auditing organisation.**
+3.  **Submission of the report**, after IT Committee approval, followed by an Action Taken Report where findings require remediation.
+
+The third point is where most entities come unstuck. The deadline is not the testing date. It is the submission date, and between the two sit remediation, revalidation and a committee approval cycle.
+
+## Which regulated entities does CSCRF apply to?
+
+CSCRF covers SEBI regulated entities, sorted into categories that determine how much of the framework applies.
+
+| Category                                  | Typical entities                                             |
+| ----------------------------------------- | ------------------------------------------------------------ |
+| Market Infrastructure Institutions (MIIs) | Stock exchanges, clearing corporations, depositories         |
+| Qualified REs                             | Larger regulated entities, including Qualified Stock Brokers |
+| Mid-size REs                              | Mid-tier brokers, AMCs, larger RTAs                          |
+| Small-size REs                            | Smaller brokers and intermediaries                           |
+| Self-certification REs                    | The smallest intermediaries                                  |
+
+Category is determined by thresholds SEBI publishes, based on measures such as client numbers and trading volume. Confirm your category before planning, because it drives every frequency in the framework. Entities near a threshold should check annually — categories move.
+
+## How often must each category run VAPT?
+
+| Requirement    | MII          | Qualified    | Mid-size     | Small-size   | Self-cert    |
+| -------------- | ------------ | ------------ | ------------ | ------------ | ------------ |
+| VAPT           | Twice yearly | Annual       | Annual       | Annual       | Annual       |
+| Cyber audit    | Twice yearly | Twice yearly | Annual       | Annual       | Annual       |
+| Red teaming    | Half-yearly  | Half-yearly  | Not required | Not required | Not required |
+| Threat hunting | Quarterly    | Quarterly    | Not required | Not required | Not required |
+| Cyber drill    | Half-yearly  | Half-yearly  | Annual       | Annual       | Annual       |
+
+Two points are routinely missed.
+
+**VAPT and the cyber audit are different obligations.** VAPT is technical testing for exploitable weaknesses. The cyber audit assesses compliance with the framework’s controls and governance requirements. Both have their own calendars. Completing one does not discharge the other.
+
+**Red teaming is not an enhanced penetration test.** It is an objective-based adversary simulation testing whether your detection and response actually work. Only MIIs and Qualified REs are required to do it.
+
+## Why does the auditor have to be CERT-In empanelled?
+
+CSCRF requires VAPT to be conducted by an organisation empanelled by CERT-In, the national nodal agency for cybersecurity incidents. Empanelment involves a technical assessment of the auditing organisation’s methodology, capability and personnel.
+
+The practical consequences:
+
+  - **An internal security team cannot sign off its own CSCRF VAPT**, however capable it is.
+  - **A competent but non-empanelled vendor does not satisfy the requirement.** The report will be rejected and you will have paid for testing twice.
+  - **Empanelment is time-limited.** Verify your vendor’s current status before engaging them, not after.
+  - **The empanelled list is finite**, and the market is busiest in the months before common deadlines. Book early.
+
+The last point has real cost. Entities approaching an empanelled auditor six weeks before a submission deadline frequently find no availability, and then face a choice between a rushed engagement and a missed deadline.
+
+Aadit Technologies provides [VAPT services](/cybersecurity/vapt) for regulated entities, aligned to the scope and reporting format CSCRF requires. Confirm current empanelment status directly before engaging any vendor, including us.
+
+## What are the CSCRF submission deadlines?
+
+Deadlines follow the financial year, and submission dates are set by the relevant exchange or depository. A representative cycle looks like this:
+
+| Milestone                                                    | Typical date |
+| ------------------------------------------------------------ | ------------ |
+| VAPT completed by a CERT-In empanelled auditor               | 30 June      |
+| Report submitted after IT Committee approval                 | 31 July      |
+| Action Taken Report or revalidation report, where applicable | 30 November  |
+
+Entities on a half-yearly cycle — MIIs, Qualified REs and entities operating critical information infrastructure — run a compressed version of the same sequence twice.
+
+Work backwards rather than forwards. If the Action Taken Report is due on 30 November, remediation must be complete and revalidated before that. Revalidation requires the auditor to retest. Remediation of a significant finding can take weeks. The testing itself therefore needs to finish months before the final deadline, not days.
+
+## What is the difference between VAPT and the cyber audit?
+
+|                   | VAPT                                                                   | Cyber audit                                            |
+| ----------------- | ---------------------------------------------------------------------- | ------------------------------------------------------ |
+| Question answered | Can an attacker exploit this environment?                              | Do our controls meet the framework?                    |
+| Method            | Technical testing and exploitation                                     | Evidence review, interviews, control testing           |
+| Output            | Ranked technical findings with proof of exploitability                 | Compliance assessment against CSCRF controls           |
+| Performed by      | CERT-In empanelled auditor                                             | Auditor meeting SEBI’s requirements                    |
+| Typical finding   | An unpatched service allowing authenticated access to customer records | Access reviews not performed at the required frequency |
+
+Both are required. They are usually scheduled together because the evidence overlaps, but they are separate deliverables.
+
+## Do you need a SOC under CSCRF?
+
+Yes, in some form, and the obligation is sharpest for the smallest entities.
+
+  - **MIIs** operate a Market SOC (M-SOC).
+  - **Qualified and Mid-size REs** are eligible for and encouraged to use an M-SOC.
+  - **Small-size and Self-certification REs** must either operate their own SOC or subscribe to an M-SOC.
+
+This catches entities by surprise. The assumption is that the smallest firms face the lightest obligations, but here the framework is explicit: a small entity without its own SOC must subscribe to one. Operating a genuine 24/7 SOC requires analyst coverage across at least three shifts, which is why most entities in these categories outsource it.
+
+CSCRF also applies a six-hour incident reporting requirement across all tiers, consistent with the CERT-In Directions. Six hours from detection is achievable only with continuous monitoring. Business-hours coverage means incidents beginning on a Friday evening are discovered on Monday, long outside the window.
+
+Aadit provides [managed SOC services](/cybersecurity/managed-soc) built around the detection and reporting timelines Indian regulation requires.
+
+## What does a compliant VAPT report contain?
+
+A report that satisfies a reviewer contains:
+
+  - **Scope**, stating exactly what was tested — applications, IP ranges, user roles, APIs — and what was excluded, with reasons
+  - **Methodology**, naming the standards followed
+  - **An executive summary** readable by the IT Committee, which must approve it
+  - **Ranked findings**, by exploitability and business impact rather than CVSS score alone
+  - **Evidence** for each finding, sufficient for your team to reproduce it
+  - **Remediation guidance** specific to your environment
+  - **A retest or revalidation report** confirming closure
+
+The scope section is the one reviewers examine first. A report covering three applications when the entity operates eleven invites the obvious question.
+
+You can review a [sample VAPT report](/resources/vapt-report-sample) to see how findings should be presented.
+
+Aadit Technologies provides [VAPT services in India](/cybersecurity/vapt) and [managed SOC services](/cybersecurity/managed-soc) for SEBI regulated entities. For the framework in full, see our overview of the [CSCRF cybersecurity and cyber resilience framework](/blog/cscrf-cybersecurity-and-cyber-resilience-framework-india).
+
+## Frequently asked questions
+
+### Who needs to comply with SEBI CSCRF?
+
+All SEBI regulated entities, including stock exchanges, clearing corporations, depositories, stock brokers, mutual funds, AMCs, registrars and transfer agents, and other intermediaries. The extent of the obligations depends on the entity’s category.
+
+### Can an internal team perform CSCRF VAPT?
+
+No. CSCRF requires VAPT to be conducted by a CERT-In empanelled information security auditing organisation. Internal testing is valuable but does not discharge the regulatory obligation.
+
+### How often is VAPT required under CSCRF?
+
+Market Infrastructure Institutions conduct VAPT twice a year. Qualified, Mid-size, Small-size and Self-certification regulated entities conduct it annually.
+
+### What happens if a CSCRF deadline is missed?
+
+Non-compliance is reported to SEBI through the relevant exchange or depository and may attract regulatory action. The more immediate consequence is that a missed deadline tends to be followed by closer supervisory attention in subsequent cycles.
+
+### Is a SOC mandatory under CSCRF?
+
+Small-size and Self-certification regulated entities must operate their own SOC or subscribe to a Market SOC. MIIs operate an M-SOC. Qualified and Mid-size entities are eligible for and encouraged to use one.
+
+### What is the difference between CSCRF and the earlier SEBI cyber circulars?
+
+CSCRF consolidates the earlier entity-specific cybersecurity circulars into a single graded framework, introducing entity categories, standardised testing frequencies and structured reporting in place of varying requirements across intermediary types.
+
+### Does CSCRF require ISO 27001 certification?
+
+ISO 27001 certification is not mandatory for all categories, but the control expectations overlap substantially. Entities already holding [ISO 27001 certification](/compliance/iso-27001) generally find CSCRF compliance considerably less work.

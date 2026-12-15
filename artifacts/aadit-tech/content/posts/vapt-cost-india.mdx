@@ -1,0 +1,209 @@
+---
+title: "VAPT Cost in India: What You Should Expect to Pay"
+seoTitle: "VAPT Cost in India: What to Expect to Pay in 2027"
+description: "What VAPT costs in India — pricing by scope, what drives the number up, how to compare quotes and which cheap tests are not worth buying."
+slug: vapt-cost-india
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "VAPT"
+---
+VAPT in India is priced by scope and effort, not by a flat rate. A single moderately complex web application typically runs to several lakh rupees for a genuine manual engagement, while automated-scan-only services are available for tens of thousands. The difference between the two is not discount — it is whether anyone attempted to exploit what the scanner found.
+
+## Key takeaways
+
+  - VAPT is priced by scope and effort. The number of applications, IP addresses, user roles and APIs in scope drives the quote far more than the vendor’s day rate.
+  - A quote that does not state the number of testing days is not a quote you can compare.
+  - Automated-scan-only engagements are cheap because they skip manual exploitation, which is the part that separates real risk from false positives.
+  - Retesting after remediation should be included in the price. If it is quoted separately, factor it in before comparing vendors.
+  - Compliance-driven testing for SEBI CSCRF, RBI or PCI DSS carries additional requirements — notably CERT-In empanelment — that narrow the vendor list and affect pricing.
+  - The cheapest quote and the most expensive quote are often for completely different pieces of work.
+
+## What does VAPT cost in India?
+
+There is no single answer, because VAPT is not a single product. What you are buying is a defined number of days of skilled testing against a defined scope.
+
+Indicative market ranges in India look roughly like this:
+
+| Assessment type                                          | Indicative range        | Typical effort      |
+| -------------------------------------------------------- | ----------------------- | ------------------- |
+| Automated scan only                                      | ₹15,000 – ₹60,000       | Largely tool-driven |
+| Web application, moderate complexity                     | ₹1,50,000 – ₹3,00,000   | 5 – 10 tester-days  |
+| Web application, complex (fintech, multi-role, payments) | ₹3,00,000 – ₹8,00,000   | 10 – 20 tester-days |
+| Mobile application, single platform                      | ₹1,25,000 – ₹3,00,000   | 5 – 10 tester-days  |
+| API set (REST or GraphQL)                                | ₹1,00,000 – ₹3,50,000   | 4 – 12 tester-days  |
+| External network, 8 – 16 live IPs                        | ₹75,000 – ₹2,00,000     | 3 – 8 tester-days   |
+| Internal network and Active Directory                    | ₹2,00,000 – ₹6,00,000   | 8 – 20 tester-days  |
+| Cloud configuration review                               | ₹1,50,000 – ₹4,00,000   | 6 – 15 tester-days  |
+| Full PCI DSS cardholder data environment                 | ₹4,00,000 – ₹12,00,000+ | 15 – 40 tester-days |
+
+These are planning ranges, not quotes. Two organisations with “one web application” can receive quotes differing by a factor of five, and both can be correct — because one application has four pages and no login, and the other has eleven user roles, a payments integration and sixty authenticated screens.
+
+The useful question is not “what does VAPT cost” but “how many tester-days does my scope require, and what is the day rate”.
+
+## What drives the price up or down?
+
+### Scope size
+
+The dominant factor. Specifically:
+
+  - **Number of applications** in scope
+  - **Number of distinct user roles** — each role is effectively a separate test pass, because what a finance user can reach differs from what a read-only user can
+  - **Number of dynamic pages or screens**, not static marketing pages
+  - **Number of API endpoints**
+  - **Number of live IP addresses** for network testing
+  - **Integrations** with payment gateways, identity providers and third-party services
+
+Role count is the one buyers most often understate. An application with six roles is not marginally more work than one with two — authorisation testing has to establish that each role cannot reach the others’ data, and that grows faster than linearly.
+
+### Testing depth
+
+| Approach  | What the tester gets                             | Relative cost |
+| --------- | ------------------------------------------------ | ------------- |
+| Black box | No credentials, no documentation                 | Lowest        |
+| Grey box  | Credentials for each role, some documentation    | Standard      |
+| White box | Credentials, architecture documents, source code | Highest       |
+
+Black box looks attractive because it is cheapest and feels realistic. In practice it wastes a significant share of the budget on reconnaissance that a grey box engagement skips, and it systematically under-tests authenticated functionality — which is where the serious findings usually are.
+
+Grey box is the right default for most organisations. You are paying for findings, not for a simulation of an attacker’s ignorance.
+
+### Tester seniority and credentials
+
+Day rates vary with the tester’s experience and certification. Firms holding CERT-In empanelment, and testers holding credentials such as OSCP or CREST, command higher rates.
+
+For compliance-driven work this is not optional. SEBI CSCRF requires testing by a CERT-In empanelled auditing organisation, which removes the cheaper end of the market from consideration entirely.
+
+### Compliance overhead
+
+Testing for a regulatory requirement costs more than testing for internal assurance, because the deliverable is different. Compliance engagements add evidence collection, a specific report format, attestation, and a mandatory retest and revalidation cycle. Budget 20 to 40 per cent above an equivalent internal engagement.
+
+## How is web application VAPT priced versus network VAPT?
+
+They scale on different variables, which is why a vendor’s network price tells you nothing about what they will charge for an application.
+
+**Web application testing** scales with functionality — pages, roles, workflows, integrations. A single application with rich functionality can cost more than a hundred-IP network test, because the tester has to understand the business logic. Finding that a user can change an order ID in a request and view someone else’s invoice requires comprehension, not scanning.
+
+**Network testing** scales with the number of live hosts and services. It is more mechanical and more amenable to tooling, so the per-unit cost is lower. Internal network testing costs considerably more than external, because an internal engagement typically includes Active Directory attack paths — and that is where most real-world compromises escalate.
+
+## What should a VAPT quote include?
+
+A quote you can evaluate states all of the following. If any are missing, ask before comparing.
+
+| Item                          | Why it matters                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Scope, itemised               | Exactly which applications, URLs, IP ranges, APIs and roles. Ambiguity here resurfaces as a change request mid-engagement |
+| Number of tester-days         | The single most useful number in the document. Without it, price cannot be compared                                       |
+| Testing approach              | Black, grey or white box, and the credentials to be provided                                                              |
+| Methodology                   | The standards followed, such as OWASP or PTES                                                                             |
+| Manual versus automated split | What proportion is hands-on testing                                                                                       |
+| Deliverables                  | Report format, executive summary, evidence, remediation guidance                                                          |
+| Retest                        | Whether included, and how many rounds                                                                                     |
+| Timeline                      | Start date, testing window, report delivery date                                                                          |
+| Team credentials              | Who tests, and what they hold                                                                                             |
+| Empanelment status            | Required for CSCRF, and worth confirming for RBI work                                                                     |
+
+The tester-day figure is the one to insist on. Two quotes at ₹2,00,000 are not comparable if one is eight days of manual testing and the other is two days plus a scanner.
+
+## Why are some quotes so much cheaper?
+
+Usually because they are for different work. The common reasons, in order of frequency:
+
+**It is a scan, not a test.** A vulnerability scanner runs against the target and the output is reformatted into a report. No human attempted to exploit anything. This has a legitimate place in continuous monitoring, but it is not VAPT and will not withstand a regulatory review. If a quote for an application with authenticated functionality comes in under ₹60,000, this is almost always what it is.
+
+**Authenticated testing is excluded.** The test covers only what an anonymous visitor can reach. Most serious findings — broken access control, privilege escalation, insecure direct object references — sit behind the login and will not be found.
+
+**Retesting is excluded.** You pay again to verify your own fixes. For compliance work this is not optional, so it is a cost you will incur regardless.
+
+**The report is a tool export.** Findings listed by CVSS score with generic remediation text, no business context, no exploitation evidence. Your developers cannot act on it and an auditor will not accept it.
+
+**Scope is quietly narrower.** Three of your eleven applications. One of your six user roles. Read the scope section before the price.
+
+A genuinely cheaper quote for identical scope, depth and deliverables is possible, and worth taking. The point is to confirm it is identical first.
+
+## Does compliance-driven testing cost more?
+
+Yes, for three reasons.
+
+**The auditor pool is restricted.** SEBI CSCRF requires a CERT-In empanelled auditing organisation. Empanelled firms are a finite set, demand concentrates around common deadlines, and pricing reflects that.
+
+**The deliverable is heavier.** Compliance reports require specific formats, attestation, evidence packs and often committee-ready summaries.
+
+**Revalidation is mandatory.** Findings must be remediated and retested, with a revalidation report. That is a second engagement, usually smaller but not free.
+
+There is a scheduling cost too. Empanelled auditors book out in the months before common submission deadlines. Organisations that approach a vendor six weeks before a deadline often find no availability, and then choose between a rushed engagement and a missed deadline. Book early — it is the cheapest risk reduction available.
+
+Aadit provides [VAPT services](/cybersecurity/vapt) scoped for compliance requirements including SEBI CSCRF, RBI and PCI DSS. For comparison, our breakdown of [ISO 27001 certification cost](/compliance/iso-27001/cost) uses the same approach to a different framework.
+
+## How often should you budget for VAPT?
+
+| Driver                                          | Frequency                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| SEBI CSCRF — Market Infrastructure Institutions | Twice a year                                                       |
+| SEBI CSCRF — other regulated entities           | Annually                                                           |
+| RBI regulated entities                          | Vulnerability assessment six-monthly, penetration testing annually |
+| PCI DSS                                         | Annually, and after significant change                             |
+| ISO 27001                                       | Annually, as part of the control testing regime                    |
+| No regulatory driver                            | Annually, plus after major releases                                |
+
+Add testing after any significant infrastructure or application change, regardless of the calendar. A test conducted in April tells you nothing about the authentication system you rewrote in September.
+
+Organisations shipping continuously increasingly combine an annual deep engagement with lighter continuous scanning between. The annual test finds the logic flaws; the scanning catches regressions.
+
+## How do you compare two VAPT proposals?
+
+Normalise before comparing. Build this table from both proposals:
+
+|                                       | Vendor A | Vendor B |
+| ------------------------------------- | -------- | -------- |
+| Applications in scope                 |          |          |
+| User roles tested                     |          |          |
+| IP addresses in scope                 |          |          |
+| API endpoints in scope                |          |          |
+| Authenticated testing included        |          |          |
+| Tester-days                           |          |          |
+| Manual versus automated split         |          |          |
+| Retest rounds included                |          |          |
+| Report includes exploitation evidence |          |          |
+| CERT-In empanelled                    |          |          |
+| Total price                           |          |          |
+| **Price per tester-day**              |          |          |
+
+The last row usually settles it. Once price is expressed per tester-day against identical scope, the comparison becomes straightforward — and the apparently cheap quote frequently turns out to be more expensive per day of actual testing.
+
+Ask both vendors for a redacted sample report. The report is the deliverable; everything else is process. You can review a [sample VAPT report](/resources/vapt-report-sample) to see what a usable one looks like.
+
+Aadit Technologies provides [VAPT services in India](/cybersecurity/vapt) for organisations meeting ISO 27001, SOC 2, PCI DSS, SEBI CSCRF and RBI requirements.
+
+## Frequently asked questions
+
+### How much does VAPT cost in India?
+
+It depends on scope. Automated scanning starts in the tens of thousands of rupees. A genuine manual test of a moderately complex web application typically runs from ₹1,50,000 to ₹3,00,000, and complex or compliance-scoped engagements run considerably higher. Price is a function of tester-days against your scope.
+
+### What is the difference between a vulnerability scan and VAPT pricing?
+
+A scan is tool output, priced in tens of thousands. VAPT adds manual exploitation to confirm which findings are genuinely exploitable, which requires skilled tester-days and costs several times more. The gap in price reflects a gap in what you receive.
+
+### Is retesting included in VAPT cost?
+
+It should be, and reputable quotes include at least one round. Confirm this explicitly, because retesting is one of the most commonly excluded items and is mandatory for most compliance frameworks.
+
+### How long does a VAPT engagement take?
+
+Typically one to four weeks of testing depending on scope, plus about a week for reporting. Compliance engagements take longer because of the evidence and revalidation requirements.
+
+### Does VAPT cost more if a CERT-In empanelled auditor is required?
+
+Generally yes. Empanelment restricts the pool of eligible vendors and empanelled firms command higher day rates. For SEBI CSCRF it is mandatory, so it is not a cost that can be avoided.
+
+### How often should VAPT be performed?
+
+At minimum annually, more frequently where a regulator requires it, and additionally after any significant infrastructure or application change.
+
+### Can we reduce the cost by narrowing scope?
+
+Yes, and it is a legitimate approach if the narrowing is risk-based — test the internet-facing payment application this year rather than the internal leave system. It stops being legitimate when scope is narrowed to hit a price and the resulting report implies coverage that was never tested.
