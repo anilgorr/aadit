@@ -616,7 +616,7 @@ export function HomeServices() {
         </Link>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', paddingTop: '32px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', paddingTop: '32px' }}>
         {PRACTICES.map((p, n) => {
           const copy = home.sections[p.title]
           const closing = p.title === 'Compliance and audit readiness' ? copy.at(-1) : undefined
@@ -767,6 +767,7 @@ export function HomeServices() {
                         </h4>
                         <span className="sr-only"> — </span>
                         <p
+                          className="c-svc-d"
                           style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#44537A' }}
                         >
                           <HomepageText text={text.slice(cut + 3)} />
