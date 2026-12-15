@@ -1,12 +1,10 @@
+import React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Calendar, Clock, RefreshCw } from 'lucide-react'
 import { getPost, getRelatedPosts, getAllPosts, formatDate } from '@/lib/blog'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { Section } from '@/components/ui/section'
-import { Badge } from '@/components/ui/badge'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { MDXContent } from '@/components/mdx-content'
 import { TableOfContents } from '@/components/table-of-contents'
@@ -15,52 +13,25 @@ import { JsonLd } from '@/components/json-ld'
 import { buildMetadata, articleSchema, faqSchema, webPageSchema } from '@/lib/seo'
 import { getAuthorForPost } from '@/lib/authors'
 import postFaqs from '@/content/post-faqs.json'
+import { manrope } from '@/lib/fonts'
+import '../../../styles/home.css'
+import '../../../styles/service.css'
 
 interface PageParams {
   params: Promise<{ slug: string }>
 }
 
-const proseComponents = {
-  h2: (props: Record<string, unknown>) => (
-    <h2
-      className="mt-12 mb-4 scroll-mt-28 text-2xl font-bold tracking-tight text-foreground"
-      {...props}
-    />
-  ),
-  h3: (props: Record<string, unknown>) => (
-    <h3 className="mt-8 mb-3 scroll-mt-28 text-xl font-bold text-foreground" {...props} />
-  ),
-  h4: (props: Record<string, unknown>) => (
-    <h4 className="mt-6 mb-2 scroll-mt-28 text-lg font-semibold text-foreground" {...props} />
-  ),
-  p: (props: Record<string, unknown>) => (
-    <p className="mb-5 leading-relaxed text-muted-foreground" {...props} />
-  ),
-  ul: (props: Record<string, unknown>) => (
-    <ul className="mb-5 list-disc space-y-2 pl-6 text-muted-foreground" {...props} />
-  ),
-  ol: (props: Record<string, unknown>) => (
-    <ol className="mb-5 list-decimal space-y-2 pl-6 text-muted-foreground" {...props} />
-  ),
-  li: (props: Record<string, unknown>) => <li className="leading-relaxed" {...props} />,
-  a: (props: Record<string, unknown>) => (
-    <a
-      className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
-      {...props}
-    />
-  ),
-  strong: (props: Record<string, unknown>) => (
-    <strong className="font-semibold text-foreground" {...props} />
-  ),
-  blockquote: (props: Record<string, unknown>) => (
-    <blockquote
-      className="my-6 border-l-4 border-primary/40 pl-5 text-muted-foreground italic"
-      {...props}
-    />
-  ),
-  code: (props: Record<string, unknown>) => (
-    <code className="rounded bg-muted px-1.5 py-0.5 text-sm" {...props} />
-  ),
+// The article body is styled by `.svc-prose` in styles/service.css.
+const proseComponents = {}
+const MAN = 'var(--font-manrope), sans-serif'
+const CHIP: React.CSSProperties = {
+  background: '#FFFFFF',
+  border: '1.5px solid #9DB1DA',
+  borderRadius: '999px',
+  padding: '9px 16px',
+  fontSize: '14px',
+  fontWeight: 600,
+  color: '#14244A',
 }
 
 export function generateStaticParams() {
@@ -105,7 +76,9 @@ export default async function BlogPostPage({ params }: PageParams) {
     author.slug === 'srinivas-gadicherla'
       ? { name: 'Anil Gorraladaku', url: '/authors/anil-gorraladaku' }
       : { name: 'Srinivas Gadicherla', url: '/authors/srinivas-gadicherla' }
-  const visibleFaqs = (postFaqs as Record<string, { question: string; answer: string }[]>)[post.slug]
+  const visibleFaqs = (postFaqs as Record<string, { question: string; answer: string }[]>)[
+    post.slug
+  ]
 
   const schemas = [
     webPageSchema({
@@ -131,95 +104,254 @@ export default async function BlogPostPage({ params }: PageParams) {
 
   return (
     <div className="flex min-h-screen w-full flex-col">
+      <div className="blog-progress" aria-hidden="true" />
       <Header />
-      <main className="flex-1">
+      <main className={`home-v2 flex-1 ${manrope.variable}`}>
         <JsonLd data={schemas} />
 
-        <Section background="muted" className="border-b">
-          <div className="mx-auto max-w-3xl">
-            <Breadcrumbs
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Blog', href: '/blog' },
-                { label: post.title, href: post.permalink },
-              ]}
-            />
+        <section style={{ background: '#EEF3FB', position: 'relative', overflow: 'hidden' }}>
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              right: '-160px',
+              top: '-200px',
+              width: '460px',
+              height: '460px',
+              borderRadius: '50%',
+              background: '#DCE7F8',
+              animation: 'c-breathe 5s ease-in-out infinite alternate',
+            }}
+          />
+          <div
+            style={{
+              position: 'relative',
+              maxWidth: '960px',
+              margin: '0 auto',
+              padding: '28px 24px 64px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '22px',
+            }}
+          >
+            <div className="svc-crumbs">
+              <Breadcrumbs
+                items={[
+                  { label: 'Home', href: '/' },
+                  { label: 'Blog', href: '/blog' },
+                  { label: post.title, href: post.permalink },
+                ]}
+              />
+            </div>
             {post.tags.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '8px' }}>
                 {post.tags.map((tag) => (
-                  <Badge key={tag} variant="muted">
+                  <span
+                    key={tag}
+                    style={{
+                      background: '#33589A',
+                      color: '#FFFFFF',
+                      borderRadius: '999px',
+                      padding: '6px 14px',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                    }}
+                  >
                     {tag}
-                  </Badge>
+                  </span>
                 ))}
               </div>
             )}
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: MAN,
+                fontWeight: 800,
+                fontSize: 'clamp(34px, 4.4vw, 60px)',
+                lineHeight: 1.04,
+                letterSpacing: '-0.04em',
+              }}
+            >
               {post.title}
             </h1>
-            <p className="mt-5 text-lg text-muted-foreground">{post.description}</p>
+            <p style={{ margin: 0, fontSize: '19px', lineHeight: 1.65, color: '#44537A' }}>
+              {post.description}
+            </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '10px',
+                paddingTop: '8px',
+              }}
+            >
+              <div
+                style={{
+                  ...CHIP,
+                  border: '2px solid #33589A',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '8px 18px 8px 8px',
+                  boxShadow: '6px 6px 0 #CFE0FB',
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '50%',
+                    background: '#33589A',
+                    color: '#FFFFFF',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: MAN,
+                    fontWeight: 800,
+                  }}
+                >
                   {author.name.charAt(0)}
-                </div>
-                <div>
+                </span>
+                <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.3 }}>
                   <Link
                     href={`/authors/${author.slug}`}
-                    className="font-semibold text-foreground hover:text-primary"
+                    style={{ color: '#14244A', fontWeight: 700, textDecoration: 'none' }}
                   >
                     {author.name}
                   </Link>
-                  <p className="text-xs">{author.jobTitle}</p>
-                </div>
-              </div>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" />
-                {formatDate(post.publishedAt)}
-              </span>
-              {post.updatedAt !== post.publishedAt && (
-                <span className="flex items-center gap-1.5">
-                  <RefreshCw className="h-4 w-4" />
-                  Updated {formatDate(post.updatedAt)}
+                  <span style={{ fontSize: '12px', fontWeight: 500, color: '#44537A' }}>
+                    {author.jobTitle}
+                  </span>
                 </span>
+              </div>
+              <span style={CHIP}>{formatDate(post.publishedAt)}</span>
+              {post.updatedAt !== post.publishedAt && (
+                <span style={CHIP}>Updated {formatDate(post.updatedAt)}</span>
               )}
-              <span className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4" />
-                {readingTime} min read
-              </span>
+              <span style={CHIP}>{readingTime} min read</span>
             </div>
           </div>
-        </Section>
+        </section>
 
-        <Section>
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[1fr_16rem]">
-            <article className="mx-auto w-full max-w-3xl">
+        <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '64px 24px 0' }}>
+          <div className="blog-layout">
+            <article
+              className="svc-prose blog-table"
+              style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}
+            >
               <MDXContent code={post.content} components={proseComponents} />
             </article>
             {post.toc.length >= 3 && (
-              <aside className="hidden lg:block">
-                <div className="sticky top-24">
+              <aside className="blog-toc">
+                <div style={{ position: 'sticky', top: '104px' }}>
                   <TableOfContents toc={post.toc} />
                 </div>
               </aside>
             )}
           </div>
-        </Section>
+        </section>
+
+        <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '80px 24px 0' }}>
+          <div
+            style={{
+              background: '#33589A',
+              color: '#FFFFFF',
+              borderRadius: '32px',
+              padding: 'clamp(28px, 5vw, 56px)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '24px',
+              boxShadow: '14px 14px 0 #CFE0FB',
+            }}
+          >
+            <div
+              style={{
+                flex: '2 1 420px',
+                minWidth: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: MAN,
+                  fontWeight: 800,
+                  fontSize: 'clamp(26px, 3.2vw, 42px)',
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.03em',
+                }}
+              >
+                Want to talk this through for your environment?
+              </p>
+              <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.6, color: '#E6EEFB' }}>
+                Speak with our team to discuss your specific requirements.
+              </p>
+            </div>
+            <Link
+              className="c-btn"
+              href="/contact"
+              style={{
+                background: '#FFFFFF',
+                color: '#14244A',
+                fontWeight: 600,
+                fontSize: '17px',
+                padding: '18px 28px',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Talk to our team →
+            </Link>
+          </div>
+        </section>
 
         {related.length > 0 && (
-          <Section background="muted">
-            <div className="mx-auto max-w-6xl">
-              <h2 className="mb-8 text-2xl font-bold">Related Articles</h2>
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {related.map((item) => (
-                  <BlogCard key={item.slug} post={item} />
-                ))}
-              </div>
+          <section
+            style={{
+              maxWidth: '1200px',
+              margin: '0 auto',
+              padding: '88px 24px 0',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '28px',
+            }}
+          >
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: MAN,
+                fontWeight: 800,
+                fontSize: 'clamp(30px, 3.6vw, 48px)',
+                letterSpacing: '-0.035em',
+                lineHeight: 1.05,
+              }}
+            >
+              Related Articles
+            </h2>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: '16px',
+              }}
+            >
+              {related.map((item) => (
+                <BlogCard key={item.slug} post={item} />
+              ))}
             </div>
-          </Section>
+          </section>
         )}
+        <div style={{ height: '96px' }} />
       </main>
-      <Footer />
+      <Footer variant="light" />
     </div>
   )
 }
