@@ -78,12 +78,6 @@ const WHEN = [
   },
   { label: 'Just exploring', note: 'Start with a conversation about what triggered this.' },
 ]
-const SITS = [
-  'A buyer asked for proof',
-  'Something happened',
-  'An audit is due',
-  'IT stopped scaling',
-]
 
 function Kicker() {
   const [k, setK] = useState(0)
@@ -127,8 +121,8 @@ function Kicker() {
 
 type State = { who?: number; trig?: number; when?: number; flip: number }
 
-/** Hero, framework band and the three-question pathfinder. They share one
- *  piece of state: the hero's "What brought you here?" answer is question 2. */
+/** Hero, framework band and the three-question pathfinder. The orbit
+ *  highlights the practice that matches the answer to pathfinder question 2. */
 export function HomeTop({ intro }: { intro: string }) {
   const [s, setS] = useState<State>({ flip: 0 })
   const has = (v: number | undefined): v is number => v !== undefined
@@ -188,15 +182,6 @@ export function HomeTop({ intro }: { intro: string }) {
     flipA = any && s.flip % 2 === 0,
     flipB = any && s.flip % 2 === 1
   const sel = has(s.trig) ? s.trig : 0
-  const sits = SITS.map((label, i) => ({
-    label,
-    pick: () => next({ trig: i }),
-    ...chip(sel === i),
-  }))
-  const a0 = sel === 0,
-    a1 = sel === 1,
-    a2 = sel === 2,
-    a3 = sel === 3
   const hot = [1, 0, 1, 2][sel]
   const orb = (i: number) =>
     i === hot ? { bg: '#33589A', fg: '#FFFFFF' } : { bg: '#FFFFFF', fg: '#14244A' }
@@ -268,335 +253,44 @@ export function HomeTop({ intro }: { intro: string }) {
             </p>
             <div
               style={{
-                background: '#FFFFFF',
-                border: '2px solid #33589A',
-                borderRadius: '22px',
-                padding: '22px',
                 display: 'flex',
-                flexDirection: 'column',
-                gap: '16px',
-                boxShadow: '12px 12px 0 #CFE0FB',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '14px',
+                paddingTop: '6px',
               }}
             >
-              <span style={{ fontFamily: MAN, fontWeight: '800', fontSize: '18px' }}>
-                What brought you here?
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {sits.map((o, i) => (
-                  <React.Fragment key={i}>
-                    <button
-                      className="c-chip"
-                      onClick={o.pick}
-                      aria-pressed={o.on}
-                      style={{
-                        minHeight: '44px',
-                        padding: '0 16px',
-                        borderRadius: '999px',
-                        border: `1.5px solid ${o.line}`,
-                        background: o.bg,
-                        color: o.fg,
-                        fontWeight: 600,
-                        fontSize: '14px',
-                        fontFamily: 'inherit',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {o.label}
-                    </button>
-                  </React.Fragment>
-                ))}
-              </div>
-              {a0 && (
-                <>
-                  <div
-                    className="c-rise"
-                    style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-                  >
-                    <p
-                      style={{ margin: '0', fontSize: '17px', lineHeight: '1.6', color: '#14244A' }}
-                    >
-                      A customer’s security review arrives before the contract does. We close that
-                      gap and keep it closed.
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      <Link
-                        className="c-chip"
-                        href="/cybersecurity/vapt"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        VAPT and penetration testing
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/compliance/soc2"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        SOC 2
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/compliance/iso-27001"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        ISO 27001
-                      </Link>
-                    </div>
-                  </div>
-                </>
-              )}
-              {a1 && (
-                <>
-                  <div
-                    className="c-rise"
-                    style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-                  >
-                    <p
-                      style={{ margin: '0', fontSize: '17px', lineHeight: '1.6', color: '#14244A' }}
-                    >
-                      A breach, a ransomware incident, or an alert nobody could explain. We contain
-                      it, find the root cause, and build the monitoring that would have caught it
-                      earlier.
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      <Link
-                        className="c-chip"
-                        href="/cybersecurity/incident-response"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        Incident response
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/cybersecurity/managed-soc"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        Managed SOC
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/cybersecurity/endpoint-security"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        Endpoint security
-                      </Link>
-                    </div>
-                  </div>
-                </>
-              )}
-              {a2 && (
-                <>
-                  <div
-                    className="c-rise"
-                    style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-                  >
-                    <p
-                      style={{ margin: '0', fontSize: '17px', lineHeight: '1.6', color: '#14244A' }}
-                    >
-                      We take organisations from no formal programme to a certificate or a clean
-                      report, and stay through the audit.
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      <Link
-                        className="c-chip"
-                        href="/compliance/iso-27001"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        ISO 27001
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/compliance/soc2"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        SOC 2
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/compliance/pci-dss"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        PCI DSS
-                      </Link>
-                    </div>
-                  </div>
-                </>
-              )}
-              {a3 && (
-                <>
-                  <div
-                    className="c-rise"
-                    style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-                  >
-                    <p
-                      style={{ margin: '0', fontSize: '17px', lineHeight: '1.6', color: '#14244A' }}
-                    >
-                      The team that ran IT at 40 people cannot run it at 200. We take over
-                      operations so the internal team can go back to work that moves the business.
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      <Link
-                        className="c-chip"
-                        href="/it-managed-services/managed-it-services"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        Managed IT services
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/it-managed-services/helpdesk-support"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        Help desk and support
-                      </Link>
-                      <Link
-                        className="c-chip"
-                        href="/it-managed-services/cloud-optimization"
-                        style={{
-                          background: '#FFFFFF',
-                          border: '1.5px solid #33589A',
-                          color: '#33589A',
-                          borderRadius: '10px',
-                          padding: '9px 13px',
-                          fontSize: '14px',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        Cloud optimization
-                      </Link>
-                    </div>
-                  </div>
-                </>
-              )}
-              <div
+              <Link
+                className="c-btn"
+                href="/contact"
                 style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: '10px 18px',
+                  background: '#33589A',
+                  color: '#FFFFFF',
+                  fontWeight: 600,
+                  fontSize: '17px',
+                  padding: '18px 28px',
+                  borderRadius: '999px',
+                  textDecoration: 'none',
                 }}
               >
-                <Link
-                  className="c-btn"
-                  href="/contact"
-                  style={{
-                    background: '#33589A',
-                    color: '#FFFFFF',
-                    fontWeight: '600',
-                    fontSize: '16px',
-                    padding: '15px 24px',
-                    borderRadius: '999px',
-                    textDecoration: 'none',
-                  }}
-                >
-                  Book an assessment →
-                </Link>
-                <Link
-                  href="#pathfinder"
-                  style={{ fontSize: '15px', fontWeight: '600', color: '#33589A' }}
-                >
-                  Get my full starting point ↓
-                </Link>
-              </div>
+                Book an assessment →
+              </Link>
+              <Link
+                className="c-btn"
+                href="#pathfinder"
+                style={{
+                  background: '#FFFFFF',
+                  border: '2px solid #14244A',
+                  color: '#14244A',
+                  fontWeight: 600,
+                  fontSize: '17px',
+                  padding: '16px 26px',
+                  borderRadius: '999px',
+                  textDecoration: 'none',
+                }}
+              >
+                Find your starting point ↓
+              </Link>
             </div>
           </div>
 
@@ -856,7 +550,7 @@ export function HomeTop({ intro }: { intro: string }) {
           </h2>
           <p style={{ margin: '0', fontSize: '18px', lineHeight: '1.65', color: '#44537A' }}>
             Answer three quick questions and see the frameworks and services most companies in your
-            position start with. Your answer from the top of the page is already filled in.
+            position start with.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '6px' }}>
             <Link
