@@ -1,0 +1,164 @@
+---
+title: "Ransomware Response for Indian Businesses: The First 24 Hours"
+seoTitle: "Ransomware Response in India: The First 24 Hours"
+description: "A practical ransomware response sequence for Indian organisations — containment, CERT-In reporting, recovery decisions and what not to do first."
+slug: ransomware-response-first-24-hours-india
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "Incident Response"
+---
+In the first hour of a ransomware incident, isolate affected systems from the network without powering them off, and start the clock on your CERT-In report — you have six hours from detection, not from resolution. Almost every expensive mistake in ransomware response happens in that first hour, and most of them are avoidable.
+
+## Key takeaways
+
+  - Isolate affected systems from the network, but do not power them off. Shutting down destroys memory-resident evidence and can corrupt partially encrypted files.
+  - CERT-In requires reporting within six hours of detection, not six hours from when you understand what happened.
+  - Assume the attacker was in your environment for weeks before encryption. Encryption is the last stage, not the first.
+  - Check whether data was exfiltrated before encryption. Most modern ransomware steals data first, which turns the incident into a breach with its own notification obligations.
+  - Paying the ransom does not reliably restore data and does not remove the attacker’s copy of what they took.
+  - Your backups are a target. Attackers look for them specifically, and untested backups fail at the worst moment.
+
+## What should you do in the first hour?
+
+Act in this order. The sequence matters more than the speed.
+
+**1. Isolate, do not shut down.** Disconnect affected systems from the network — unplug the cable, disable the wireless adapter, isolate the VLAN. Do not power the machines off. Memory contains evidence that may identify the ransomware variant, and in rare cases the encryption key. Shutting down a machine mid-encryption can also corrupt files that were otherwise recoverable.
+
+**2. Preserve rather than clean.** The instinct to start deleting malicious files and reimaging is strong and wrong. You need to know how the attacker got in, or you will restore into a compromised environment and watch it happen again.
+
+**3. Start the reporting clock.** The CERT-In Directions require reporting within six hours of noticing the incident. The clock has already started. Assign someone to prepare the report now, in parallel with containment — not after it.
+
+**4. Convene the response team and move off the compromised network.** Use out-of-band communication. If the attacker is in your email or chat system, your response planning is being read. Use phones, personal devices or a separate channel.
+
+**5. Protect the backups.** Check backup integrity immediately and disconnect backup systems from the network if they are not already isolated. Attackers target backups deliberately, and often encrypt or delete them before triggering the main payload.
+
+**6. Engage specialist support.** Ransomware response requires forensic capability most internal teams do not have. If you hold an [incident response](/cybersecurity/incident-response) retainer, activate it now rather than after attempting self-recovery.
+
+**What not to do in the first hour:** do not pay anything, do not negotiate, do not reimage affected machines, do not restore from backup yet, and do not tell staff to “try restarting it”.
+
+## How do you contain ransomware without destroying evidence?
+
+Containment and investigation pull in opposite directions. The balance that works:
+
+| Action             | Do                                                                  | Avoid                                                  |
+| ------------------ | ------------------------------------------------------------------- | ------------------------------------------------------ |
+| Affected endpoints | Network isolation, leave powered on                                 | Powering off or reimaging                              |
+| Memory             | Capture memory images where possible                                | Rebooting                                              |
+| Network            | Segment, block attacker infrastructure at the perimeter             | Pulling the whole network down unnecessarily           |
+| Accounts           | Reset credentials for compromised accounts, force re-authentication | Resetting everything at once before you know the scope |
+| Backups            | Isolate and verify                                                  | Restoring before the entry point is identified         |
+| Logs               | Preserve immediately, extend retention                              | Letting logs roll over during the incident             |
+
+The log point is urgent and frequently missed. If your logs have a 30-day rolling retention and the attacker entered 45 days ago, the entry evidence is already gone. During an incident, the first action on logging infrastructure should be to stop rotation and preserve what exists.
+
+The credential reset point is subtle. A full password reset across the organisation before you know which accounts were compromised can alert the attacker and trigger them to act destructively. Reset the accounts you know are compromised and the privileged accounts, then widen as the investigation progresses.
+
+## When must you report to CERT-In?
+
+Within six hours of noticing the incident or being brought to notice.
+
+Ransomware is explicitly a reportable incident type under the CERT-In Directions. The six hours runs from detection, not from confirmation, scoping or understanding what happened.
+
+What this means practically: you will file a report containing incomplete information. That is expected and correct. Report what you know within the window and supplement afterwards. An early incomplete report is compliant; a complete report filed two days later is not.
+
+Where personal data is involved, additional obligations attach. Once the relevant DPDP provisions are in force, a personal data breach requires notification to the Data Protection Board within 72 hours and to affected individuals without delay. Regulated entities have sector obligations too — RBI regulated entities report within six hours under the 2026 Directions, and SEBI regulated entities under CSCRF.
+
+A single ransomware incident can therefore trigger three or four separate notification duties with different windows, recipients and content requirements. Map these in advance. Working them out during the incident costs hours you do not have.
+
+Non-compliance with the CERT-In Directions is punishable under Section 70B(7) of the Information Technology Act, 2000.
+
+## Should you pay the ransom?
+
+This is a business decision, not a technical one, and it should be made by leadership with legal advice — not by the IT team at 2am.
+
+What the evidence supports:
+
+**Payment does not reliably restore data.** Decryption tools provided by attackers are frequently slow, buggy, and incomplete. Organisations that pay routinely recover only part of their data, and recovery via decryptor is often slower than recovery from backup.
+
+**Payment does not remove the stolen copy.** Where data was exfiltrated before encryption — which is now the norm — paying buys a promise to delete it. You have no way to verify that promise, and the same groups have demonstrably re-extorted victims.
+
+**Payment marks you.** Organisations that pay are disproportionately targeted again.
+
+**There are legal considerations.** Payments may interact with sanctions regimes and financial crime regulations depending on the group involved. Take legal advice before any payment.
+
+The organisations that recover best are those that never have to consider the question, because their backups work. That is a decision made months before the incident, not during it.
+
+## How do you decide between restore and rebuild?
+
+| Factor                   | Favours restore                   | Favours rebuild                   |
+| ------------------------ | --------------------------------- | --------------------------------- |
+| Entry point identified   | Yes                               | Not yet                           |
+| Backup age and integrity | Recent, verified, isolated        | Old, unverified, possibly touched |
+| Persistence found        | None after thorough investigation | Backdoors or added accounts found |
+| System criticality       | Needed urgently                   | Can tolerate longer downtime      |
+| Confidence in scope      | High                              | Low                               |
+
+The governing rule: **do not restore until you know how they got in.** Restoring into an unremediated environment is the most common way organisations suffer a second encryption event within weeks.
+
+Where persistence mechanisms were found — new administrative accounts, scheduled tasks, modified services, backdoored binaries — rebuild rather than restore. Cleaning a compromised system to a standard you would trust with customer data is harder than rebuilding it.
+
+Restore in order of business criticality, verify each system before reconnecting it, and monitor the restored environment closely. The attacker knows your environment now.
+
+Reliable [backup and disaster recovery](/it-managed-services/backup-disaster-recovery) is the control that determines how this phase goes. Specifically: backups that are isolated from the production domain, immutable where possible, and — the part most organisations skip — restore-tested on a schedule. An untested backup is a hypothesis.
+
+## What does recovery actually take?
+
+Longer than expected. Realistic phases:
+
+| Phase                     | Typical duration   |
+| ------------------------- | ------------------ |
+| Containment               | Hours to 2 days    |
+| Forensic investigation    | 1 – 3 weeks        |
+| Critical system recovery  | 2 days – 2 weeks   |
+| Full operational recovery | 2 weeks – 3 months |
+| Hardening and remediation | 1 – 6 months       |
+
+Full recovery takes weeks to months for most organisations, not days. Planning assumptions built around a two-day outage are the reason business continuity plans fail when tested by a real incident.
+
+Costs extend well beyond recovery: forensic and legal fees, overtime, lost productivity, customer communication, regulatory engagement, and in many cases long-term customer attrition.
+
+## How do you prevent recurrence?
+
+Post-incident remediation should address the specific failure and the category of failure.
+
+**Immediate:** - Close the entry point and any others of the same type - Reset all credentials, including service accounts - Remove every persistence mechanism found - Patch what was exploited
+
+**Structural:** - **Backup architecture.** Isolated, immutable, restore-tested. This is the single highest-return control. - **Detection and response.** Encryption is the last stage of an intrusion that typically ran for weeks. A [managed SOC](/cybersecurity/managed-soc) exists to catch the earlier stages — the reconnaissance, the lateral movement, the privilege escalation. - **Segmentation.** Limits how far one compromise can reach. - **Privileged access management.** Ransomware at scale requires administrative access. Just-in-time privilege makes that considerably harder. - **Email and endpoint controls.** [Email security](/cybersecurity/email-security) and [endpoint security](/cybersecurity/endpoint-security) address the two most common initial access routes. - **Regular testing.** [VAPT](/cybersecurity/vapt) finds the paths an attacker would use, before they do. - **Rehearsed response.** A tabletop exercise is cheap and exposes exactly the gaps that cost hours during a real incident.
+
+The structural point worth internalising: by the time encryption happens, the attacker has usually been present for weeks. Every one of those weeks was an opportunity to detect them. Organisations with continuous monitoring frequently stop ransomware at the lateral movement stage and never experience the encryption event at all.
+
+Aadit Technologies provides [incident response services](/cybersecurity/incident-response) and [managed SOC services](/cybersecurity/managed-soc) for Indian organisations, covering detection, containment, investigation and regulatory reporting.
+
+## Frequently asked questions
+
+### What should you do first in a ransomware attack?
+
+Isolate affected systems from the network without powering them off, preserve evidence, and start preparing your CERT-In report. The six-hour reporting clock starts at detection.
+
+### Should we power off computers hit by ransomware?
+
+No. Powering off destroys memory-resident evidence that may identify the variant and, rarely, recover keys. It can also corrupt partially encrypted files. Isolate from the network instead.
+
+### How quickly must a ransomware attack be reported in India?
+
+Within six hours of noticing it, under the CERT-In Directions. Additional obligations may apply where personal data is involved or where sector regulators impose their own requirements.
+
+### Should we pay the ransom?
+
+It is a leadership decision taken with legal advice. Payment does not reliably restore data, does not remove any stolen copy, and marks the organisation as likely to pay again.
+
+### How long does ransomware recovery take?
+
+Critical systems typically take two days to two weeks. Full operational recovery takes two weeks to three months for most organisations.
+
+### Can we restore from backup immediately?
+
+Not until the entry point is identified and closed. Restoring into an unremediated environment commonly results in a second encryption event within weeks.
+
+### Was our data stolen as well as encrypted?
+
+Assume so until the investigation proves otherwise. Most modern ransomware exfiltrates data before encrypting, which makes the incident a data breach with its own notification obligations.

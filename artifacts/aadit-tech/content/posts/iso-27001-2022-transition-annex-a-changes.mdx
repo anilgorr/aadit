@@ -1,0 +1,171 @@
+---
+title: "ISO 27001:2022 Transition: Annex A Changes Explained"
+seoTitle: "ISO 27001:2022 Annex A Changes Explained (Deadline Passed)"
+description: "What changed in ISO 27001:2022 — Annex A restructured to 93 controls, the 11 new ones, and what to do now the 2013 transition deadline has passed."
+slug: iso-27001-2022-transition-annex-a-changes
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Compliance"
+  - "ISO 27001"
+---
+ISO 27001:2013 certificates expired on 31 October 2025. Annex A was restructured from 114 controls across 14 domains into 93 controls across four themes, with 11 genuinely new controls added. If your certificate lapsed, you are no longer certified and will need to re-enter certification rather than transition.
+
+## Key takeaways
+
+  - The transition deadline has passed. ISO 27001:2013 certificates expired on 31 October 2025 and are no longer valid.
+  - Annex A was restructured from 114 controls in 14 domains to 93 controls in four themes: organisational, people, physical and technological.
+  - Eleven controls are genuinely new, with cloud services, threat intelligence, data leakage prevention and secure coding among them.
+  - Most of the change is reorganisation rather than new requirement. Fewer controls does not mean less work.
+  - An organisation whose certificate lapsed cannot transition. It must re-enter certification, which takes longer and costs more.
+  - The Statement of Applicability must be rebuilt against the new structure. This is the largest single piece of documentation work.
+
+## What changed in ISO 27001:2022?
+
+ISO/IEC 27001:2022 was published in October 2022, replacing the 2013 edition. Certified organisations were given a three-year transition window, which closed on **31 October 2025**.
+
+Two kinds of change:
+
+**Changes to the main clauses (4 to 10).** Modest. Clarifications to the requirements for determining interested parties, planning changes to the ISMS, and setting objectives. If you ran a sound ISMS under the 2013 edition, these require tidying rather than rebuilding.
+
+**Changes to Annex A.** Substantial. The control set was restructured, consolidated and extended. This is where the transition work sits, and it is the part that consumed most organisations’ effort.
+
+## How was Annex A restructured?
+
+|              | ISO 27001:2013           | ISO 27001:2022                   |
+| ------------ | ------------------------ | -------------------------------- |
+| Controls     | 114                      | 93                               |
+| Grouping     | 14 domains (A.5 to A.18) | 4 themes                         |
+| New controls | —                        | 11                               |
+| Merged       | —                        | 57 controls consolidated into 24 |
+| Attributes   | None                     | 5 attribute types per control    |
+
+The four themes:
+
+| Theme              | Controls | Covers                                                                          |
+| ------------------ | -------- | ------------------------------------------------------------------------------- |
+| A.5 Organisational | 37       | Policies, roles, supplier relationships, cloud, continuity, compliance          |
+| A.6 People         | 8        | Screening, terms of employment, awareness, disciplinary process, remote working |
+| A.7 Physical       | 14       | Perimeters, entry, equipment, clear desk, physical monitoring                   |
+| A.8 Technological  | 34       | Access, cryptography, development, networks, monitoring, configuration          |
+
+The reduction from 114 to 93 is consolidation, not reduction in scope. Fifty-seven of the old controls were merged into 24 new ones. The requirements did not disappear; they were combined into coherent single controls. A common misreading is that 2022 is “lighter” than 2013. It is not — it is better organised and slightly broader.
+
+The five attributes are new and useful. Each control is tagged with control type (preventive, detective, corrective), information security properties (confidentiality, integrity, availability), cybersecurity concepts (identify, protect, detect, respond, recover), operational capabilities, and security domains. These are not requirements; they are a filtering mechanism. They let you view the control set through whichever lens a given audience needs — a board that thinks in NIST functions, or an architect who thinks in operational capabilities.
+
+## What are the new controls?
+
+Eleven controls are genuinely new. They reflect how the threat landscape moved between 2013 and 2022.
+
+| Control                                               | What it requires                                                           |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| A.5.7 Threat intelligence                             | Collect and analyse information about threats to inform security decisions |
+| A.5.23 Information security for use of cloud services | Define processes for acquiring, using, managing and exiting cloud services |
+| A.5.30 ICT readiness for business continuity          | Plan, implement and test ICT readiness based on continuity objectives      |
+| A.7.4 Physical security monitoring                    | Continuously monitor premises for unauthorised physical access             |
+| A.8.9 Configuration management                        | Establish, document, implement, monitor and review configurations          |
+| A.8.10 Information deletion                           | Delete information when no longer required                                 |
+| A.8.11 Data masking                                   | Mask data in line with access control policy and business requirements     |
+| A.8.12 Data leakage prevention                        | Apply measures to prevent unauthorised disclosure and extraction           |
+| A.8.16 Monitoring activities                          | Monitor networks, systems and applications for anomalous behaviour         |
+| A.8.23 Web filtering                                  | Manage access to external websites to reduce exposure to malicious content |
+| A.8.28 Secure coding                                  | Apply secure coding principles to software development                     |
+
+Four of these deserve particular attention because they are the ones organisations most often underestimate.
+
+**A.5.23 Cloud services.** The 2013 edition predated normal cloud adoption and treated it as supplier management. This control requires a defined position on how cloud services are selected, configured, managed and — importantly — exited. Most organisations have the first three informally and the fourth not at all.
+
+**A.8.16 Monitoring activities.** Requires monitoring for anomalous behaviour, with action taken on what is found. Detection capability with no one acting on alerts does not satisfy it. For most organisations this means a [managed SOC](/cybersecurity/managed-soc) or equivalent, because the control implies continuous coverage.
+
+**A.8.10 Information deletion.** Deletion when data is no longer required. This intersects directly with the DPDP Act’s erasure obligations, and implementing it once serves both.
+
+**A.8.28 Secure coding.** Applies to any organisation developing software, including internal applications. Auditors ask for evidence: coding standards, code review records, security testing in the pipeline.
+
+## What does a transition audit involve?
+
+For organisations that completed it in time, transition meant a dedicated audit, usually combined with a surveillance or recertification audit. The auditor checked:
+
+  - The ISMS documentation updated against the 2022 clauses
+  - A Statement of Applicability rebuilt against the new Annex A structure
+  - Risk assessment and treatment re-run against the new control set
+  - The 11 new controls implemented, or justified exclusions documented
+  - Evidence that the new controls were operating, not merely documented
+
+The Statement of Applicability rebuild is the largest documentation task. It is not a renumbering exercise — the merged controls mean the mapping is many-to-one in places, and each new control needs an applicability decision with justification.
+
+## What happens if your certificate lapsed?
+
+This is the position a meaningful number of organisations are now in, and the honest answer is that it is worse than a late transition would have been.
+
+**Your certificate is not valid.** It expired. You cannot describe yourself as ISO 27001 certified, and a customer verifying the certificate against the certification body’s register will find it lapsed.
+
+**You cannot transition.** Transition was a route available to holders of a valid 2013 certificate. With no valid certificate, there is nothing to transition from.
+
+**You re-enter certification.** That means a Stage 1 audit, a Stage 2 audit, and a new three-year cycle — the full initial certification process rather than an upgrade.
+
+**It costs more and takes longer.** Initial certification is a larger engagement than a transition audit would have been, and certification bodies have finite auditor capacity.
+
+What to do, in order:
+
+1.  **Confirm your actual status** with your certification body. Routes vary between bodies and some offer expedited recertification for recently lapsed clients.
+2.  **Tell affected customers before they discover it.** A customer who finds a lapsed certificate on a register during a renewal assessment reacts considerably worse than one told proactively with a remediation date.
+3.  **Assess the gap against the 2022 control set**, particularly the 11 new controls.
+4.  **Book the audit early.** Auditor availability is the constraint, not your readiness.
+5.  **Keep the ISMS running.** An ISMS that continued operating through the lapse makes re-certification much faster than one that was abandoned.
+
+Aadit Technologies provides [ISO 27001 certification services](/compliance/iso-27001) covering gap assessment, ISMS implementation and certification support, including for organisations re-entering certification after a lapse. For budgeting, see our breakdown of [ISO 27001 certification cost](/compliance/iso-27001/cost).
+
+## How long does the work take?
+
+| Starting position                           | Typical duration                |
+| ------------------------------------------- | ------------------------------- |
+| Valid 2022 certificate                      | No action beyond surveillance   |
+| Lapsed 2013 certificate, ISMS still running | 3 – 6 months to recertification |
+| Lapsed 2013 certificate, ISMS abandoned     | 6 – 12 months                   |
+| First-time certification                    | 4 – 9 months                    |
+
+The variable that matters most is whether the ISMS kept operating. Internal audits, management reviews and risk assessments that continued through the lapse are evidence an auditor can accept. An ISMS that stopped means rebuilding the evidence trail from scratch.
+
+## Does this affect SOC 2, DPDP or sector requirements?
+
+Not directly, but the overlap is worth noting.
+
+  - **SOC 2.** No formal dependency, but the new Annex A controls — monitoring, configuration management, secure coding, data leakage prevention — map closely onto Trust Services Criteria. Work done for one serves the other.
+  - **DPDP.** A.8.10 Information deletion and A.8.11 Data masking align with DPDP erasure and minimisation expectations. An ISO 27001:2022 ISMS is strong evidence toward the “reasonable security safeguards” requirement.
+  - **SEBI CSCRF and RBI.** Neither mandates ISO 27001 universally, but both expect control sets that the 2022 Annex A substantially covers. Entities holding current certification find both frameworks considerably less work.
+
+See [ISO 27001 in India](/compliance/iso-27001/india) for how certification is typically approached by Indian organisations.
+
+Aadit Technologies provides [ISO 27001 certification services](/compliance/iso-27001) for Indian organisations, from gap assessment through to certification audit support.
+
+## Frequently asked questions
+
+### When was the ISO 27001:2022 transition deadline?
+
+31 October 2025. ISO 27001:2013 certificates expired on that date and are no longer valid.
+
+### How many controls are in ISO 27001:2022?
+
+93, grouped into four themes: organisational (37), people (8), physical (14) and technological (34). The 2013 edition had 114 controls across 14 domains.
+
+### What are the new controls in ISO 27001:2022?
+
+Eleven: threat intelligence, information security for use of cloud services, ICT readiness for business continuity, physical security monitoring, configuration management, information deletion, data masking, data leakage prevention, monitoring activities, web filtering, and secure coding.
+
+### Is ISO 27001:2022 easier than 2013 because it has fewer controls?
+
+No. The reduction from 114 to 93 is consolidation — 57 controls were merged into 24. The requirements were combined, not removed, and 11 new controls were added.
+
+### What happens if our ISO 27001:2013 certificate expired?
+
+It is no longer valid and you cannot describe yourself as certified. You cannot transition, because transition required a valid certificate. You must re-enter certification through a Stage 1 and Stage 2 audit.
+
+### How long does recertification take after a lapse?
+
+Typically three to six months if the ISMS continued operating, and six to twelve months if it was abandoned. Auditor availability is often the binding constraint.
+
+### Do we need to rewrite our Statement of Applicability?
+
+Yes. The SoA must be rebuilt against the 93-control structure, with an applicability decision and justification for each control. The merged controls mean it is not a renumbering exercise.

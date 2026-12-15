@@ -57,6 +57,36 @@
       "answer": "Encrypt data in transit and at rest throughout, keep access to migration tooling under least privilege, log every action taken during the move, and verify data integrity on arrival rather than assuming it. For regulated data, confirm data residency requirements before choosing a region."
     }
   ],
+  "cloud-security-posture-management-india": [
+    {
+      "question": "What is CSPM?",
+      "answer": "Cloud Security Posture Management — tooling that continuously assesses cloud configuration against security baselines and flags misconfigurations such as public storage, over-permissive IAM roles and disabled encryption."
+    },
+    {
+      "question": "What is the difference between CSPM and CNAPP?",
+      "answer": "CSPM focuses on cloud configuration and the control plane. CNAPP bundles CSPM with workload protection, identity analysis and often runtime protection into a single platform."
+    },
+    {
+      "question": "Do we need CSPM if we use AWS or Azure native security tools?",
+      "answer": "Native tools provide a useful baseline. Dedicated CSPM typically adds multi-cloud coverage, deeper policy customisation, better prioritisation and compliance mapping. Organisations on a single cloud with modest estates often start with native tooling."
+    },
+    {
+      "question": "Does CSPM replace penetration testing?",
+      "answer": "No. CSPM identifies configuration weaknesses from the outside in. Penetration testing establishes what an attacker could actually achieve by exploiting them, including through application logic that CSPM cannot see."
+    },
+    {
+      "question": "Does CSPM detect active attacks?",
+      "answer": "No. CSPM reports configuration state. Detecting exploitation requires monitoring of activity and behaviour, which is what a SOC provides."
+    },
+    {
+      "question": "How long does CSPM deployment take?",
+      "answer": "Agentless CSPM connects to cloud provider APIs and produces initial findings within days. Remediating the initial backlog takes considerably longer and should be scoped before deployment."
+    },
+    {
+      "question": "Does CSPM help with ISO 27001?",
+      "answer": "Yes, particularly A.5.23 cloud services, A.8.9 configuration management and A.8.16 monitoring activities in the 2022 edition, and it produces continuous evidence rather than point-in-time."
+    }
+  ],
   "common-computer-attacks-guide": [
     {
       "question": "What are the most common types of computer attacks?",
@@ -175,6 +205,36 @@
     {
       "question": "What does CSCRF require operationally?",
       "answer": "A governance structure with named accountability, asset and risk identification, protective controls, continuous monitoring and detection capability, a tested incident response plan, defined reporting to SEBI, and periodic audit and resilience testing. The monitoring and reporting obligations are what most entities find they are least prepared for."
+    }
+  ],
+  "cyber-insurance-india-requirements": [
+    {
+      "question": "Is cyber insurance mandatory in India?",
+      "answer": "No. It is not a legal requirement, though some contracts and some regulated relationships require it."
+    },
+    {
+      "question": "What do cyber insurance underwriters require?",
+      "answer": "Most consistently: multi-factor authentication on remote access and privileged accounts, tested and isolated backups, endpoint detection and response, recent independent penetration testing with remediation evidence, a documented incident response plan, and security awareness training records."
+    },
+    {
+      "question": "Does cyber insurance cover DPDP penalties?",
+      "answer": "Usually not in full. Regulatory fines are commonly excluded or narrowly covered. Policies more often cover the cost of defending a regulatory action than the penalty itself. Check the specific wording."
+    },
+    {
+      "question": "Do we need a penetration test for cyber insurance?",
+      "answer": "Most underwriters expect recent independent testing. Testing within the last twelve months, with evidence that findings were remediated and retested, is the standard expectation."
+    },
+    {
+      "question": "Can an insurer refuse a claim because of a wrong proposal form answer?",
+      "answer": "Yes. Proposal form answers are typically warranties, and an inaccurate answer can void a claim even where it was not connected to the incident causing the loss."
+    },
+    {
+      "question": "Does ISO 27001 reduce cyber insurance premiums?",
+      "answer": "It is generally viewed favourably because it provides independently audited evidence of a functioning management system. It supports the submission rather than replacing the specific technical control requirements."
+    },
+    {
+      "question": "Does insurance remove our obligation to report to CERT-In?",
+      "answer": "No. Insurance transfers financial loss. Regulatory reporting duties under the CERT-In Directions and the DPDP Act remain yours."
     }
   ],
   "cyber-security-companies-bangalore": [
@@ -315,6 +375,66 @@
       "answer": "Start by assessing your organization's specific needs, selecting an appropriate tool from the list provided, and then integrating it into your existing IT infrastructure while ensuring staff training on its use. In conclusion, investing in the right SIEM tools is crucial for any organization looking to bolster its cybersecurity defenses. With numerous options available tailored to different needs, understanding what each tool offers will help you make an informed decision. Whether you need a comprehensive solution like IBM QRadar or a more straightforward option like SolarWinds Security Event Manager, there's a perfect fit out there waiting for you."
     }
   ],
+  "iso-27001-2022-transition-annex-a-changes": [
+    {
+      "question": "When was the ISO 27001:2022 transition deadline?",
+      "answer": "31 October 2025. ISO 27001:2013 certificates expired on that date and are no longer valid."
+    },
+    {
+      "question": "How many controls are in ISO 27001:2022?",
+      "answer": "93, grouped into four themes: organisational (37), people (8), physical (14) and technological (34). The 2013 edition had 114 controls across 14 domains."
+    },
+    {
+      "question": "What are the new controls in ISO 27001:2022?",
+      "answer": "Eleven: threat intelligence, information security for use of cloud services, ICT readiness for business continuity, physical security monitoring, configuration management, information deletion, data masking, data leakage prevention, monitoring activities, web filtering, and secure coding."
+    },
+    {
+      "question": "Is ISO 27001:2022 easier than 2013 because it has fewer controls?",
+      "answer": "No. The reduction from 114 to 93 is consolidation — 57 controls were merged into 24. The requirements were combined, not removed, and 11 new controls were added."
+    },
+    {
+      "question": "What happens if our ISO 27001:2013 certificate expired?",
+      "answer": "It is no longer valid and you cannot describe yourself as certified. You cannot transition, because transition required a valid certificate. You must re-enter certification through a Stage 1 and Stage 2 audit."
+    },
+    {
+      "question": "How long does recertification take after a lapse?",
+      "answer": "Typically three to six months if the ISMS continued operating, and six to twelve months if it was abandoned. Auditor availability is often the binding constraint."
+    },
+    {
+      "question": "Do we need to rewrite our Statement of Applicability?",
+      "answer": "Yes. The SoA must be rebuilt against the 93-control structure, with an applicability decision and justification for each control. The merged controls mean it is not a renumbering exercise."
+    }
+  ],
+  "iso-27001-vs-soc2-vs-dpdp-india": [
+    {
+      "question": "Is ISO 27001 better than SOC 2?",
+      "answer": "Neither is better. They answer different questions for different audiences. ISO 27001 certifies that a management system exists and works. SOC 2 provides an auditor’s opinion on whether specific controls operated effectively over a period. The right one is the one your buyers ask for."
+    },
+    {
+      "question": "Can ISO 27001 replace SOC 2?",
+      "answer": "Not where a customer specifically requires SOC 2. Some will accept ISO 27001 as an alternative; many North American enterprises will not. Ask the customer before assuming."
+    },
+    {
+      "question": "Does ISO 27001 make us DPDP compliant?",
+      "answer": "No. ISO 27001 covers a large part of DPDP’s security safeguards requirement, but not consent management, data principal rights, breach notification duties or the children’s data provisions. It is a strong foundation, not a substitute."
+    },
+    {
+      "question": "Which should an Indian SaaS startup do first?",
+      "answer": "Whichever a paying customer has asked for. If none has, start the DPDP data inventory and ISO 27001 together, since they share the groundwork."
+    },
+    {
+      "question": "How long does SOC 2 Type II take?",
+      "answer": "Three to six months of readiness work, followed by an observation period of three to twelve months during which controls must operate. The observation period cannot be compressed."
+    },
+    {
+      "question": "Can we do all three at once?",
+      "answer": "Yes, and it is usually cheaper than doing them sequentially, provided they run as one programme with one control set and one evidence repository. Running them as three separate projects costs roughly three times as much."
+    },
+    {
+      "question": "Does DPDP apply if we only serve business customers?",
+      "answer": "Yes. Employee data, contact data for individuals at your business customers, and support records all constitute personal data. There is no B2B exemption."
+    }
+  ],
   "iso-42001-certification-consulting-india": [
     {
       "question": "What is the main purpose of ISO 42001?",
@@ -371,6 +491,122 @@
     {
       "question": "Does managed IT replace an internal IT team?",
       "answer": "Usually not. The common model is co-managed: the provider runs monitoring, help desk and routine operations, while the internal team keeps architecture, vendor strategy and the work specific to the business. That gives coverage without losing institutional knowledge."
+    }
+  ],
+  "managed-soc-cost-india": [
+    {
+      "question": "How much does a managed SOC cost in India?",
+      "answer": "It depends on the pricing model and scope. Cost is driven by the number of monitored assets or users, the volume of logs ingested, the number and type of log sources, and whether the service is business hours or genuine 24/7. Establish which model a vendor uses before comparing quotes."
+    },
+    {
+      "question": "What is the most common managed SOC pricing model?",
+      "answer": "Per device and per user are the most predictable and most common. Log volume pricing is used where organisations have mature logging practices, but it carries the most risk of cost escalation as cloud and SaaS sources are added."
+    },
+    {
+      "question": "Is incident response included in managed SOC pricing?",
+      "answer": "Often not. Monitoring, triage and investigation are usually included; forensic investigation and remediation after a confirmed breach are frequently a separate engagement. Confirm this explicitly before signing."
+    },
+    {
+      "question": "How long does it take to onboard a managed SOC?",
+      "answer": "Typically four to eight weeks, depending on the number of log sources and how well documented the environment is."
+    },
+    {
+      "question": "Is a managed SOC cheaper than building one in-house?",
+      "answer": "For most organisations below roughly 1,000 employees, yes. Genuine 24/7 coverage requires five to six analysts across shifts before counting platform, storage and tooling costs."
+    },
+    {
+      "question": "Does a managed SOC satisfy SEBI CSCRF requirements?",
+      "answer": "Small-size and self-certification regulated entities must operate their own SOC or subscribe to a market SOC. Confirm with the provider that the service meets the specific obligations for your entity category."
+    },
+    {
+      "question": "What log retention should we ask for?",
+      "answer": "At least 180 days of rolling logs to meet the CERT-In Directions. Some frameworks and investigations benefit from longer, so check what the base price includes."
+    }
+  ],
+  "mdr-vs-managed-soc-vs-siem": [
+    {
+      "question": "What is the difference between MDR and a managed SOC?",
+      "answer": "MDR is typically endpoint and identity focused, delivering detection and contained response on those surfaces. A managed SOC covers the broader estate including network, cloud, applications and SaaS, and takes on the full investigation and reporting workflow."
+    },
+    {
+      "question": "Do I need a SIEM if I have a managed SOC?",
+      "answer": "Usually the SOC provider operates a SIEM as part of the service, either theirs or yours. You need the capability, not necessarily your own licence."
+    },
+    {
+      "question": "Is MDR enough for compliance?",
+      "answer": "It depends on the framework and your estate. For organisations with significant cloud or application attack surface, MDR alone commonly leaves gaps a regulator would question. SEBI CSCRF explicitly requires a SOC or M-SOC for some categories."
+    },
+    {
+      "question": "Can a small team run its own SIEM?",
+      "answer": "It can own one, but it cannot provide 24/7 triage. Running continuous coverage requires analyst capacity across at least three shifts. A small team operating a SIEM is realistically buying business-hours monitoring."
+    },
+    {
+      "question": "What is the difference between a SOC and SOC 2?",
+      "answer": "Completely different things that share an acronym. A security operations center is a team monitoring for threats. SOC 2 is an audit report on an organisation’s controls. See what a security operations center is for the distinction."
+    },
+    {
+      "question": "How long does managed SOC onboarding take?",
+      "answer": "Typically four to eight weeks, depending on how many log sources are connected and how well documented the environment is."
+    }
+  ],
+  "ransomware-response-first-24-hours-india": [
+    {
+      "question": "What should you do first in a ransomware attack?",
+      "answer": "Isolate affected systems from the network without powering them off, preserve evidence, and start preparing your CERT-In report. The six-hour reporting clock starts at detection."
+    },
+    {
+      "question": "Should we power off computers hit by ransomware?",
+      "answer": "No. Powering off destroys memory-resident evidence that may identify the variant and, rarely, recover keys. It can also corrupt partially encrypted files. Isolate from the network instead."
+    },
+    {
+      "question": "How quickly must a ransomware attack be reported in India?",
+      "answer": "Within six hours of noticing it, under the CERT-In Directions. Additional obligations may apply where personal data is involved or where sector regulators impose their own requirements."
+    },
+    {
+      "question": "Should we pay the ransom?",
+      "answer": "It is a leadership decision taken with legal advice. Payment does not reliably restore data, does not remove any stolen copy, and marks the organisation as likely to pay again."
+    },
+    {
+      "question": "How long does ransomware recovery take?",
+      "answer": "Critical systems typically take two days to two weeks. Full operational recovery takes two weeks to three months for most organisations."
+    },
+    {
+      "question": "Can we restore from backup immediately?",
+      "answer": "Not until the entry point is identified and closed. Restoring into an unremediated environment commonly results in a second encryption event within weeks."
+    },
+    {
+      "question": "Was our data stolen as well as encrypted?",
+      "answer": "Assume so until the investigation proves otherwise. Most modern ransomware exfiltrates data before encrypting, which makes the incident a data breach with its own notification obligations."
+    }
+  ],
+  "security-awareness-training-phishing-simulation-india": [
+    {
+      "question": "How often should we run phishing simulations?",
+      "answer": "Every six to eight weeks for general staff, and monthly for high-risk groups such as finance, executives and IT. Quarterly is the minimum for a meaningful programme."
+    },
+    {
+      "question": "What is a good phishing click rate?",
+      "answer": "Click rate is the wrong primary measure, and it is easy to improve by making tests easier. Focus on report rate and time to first report. A high click rate with fast reporting is a better position than a low click rate with no reporting."
+    },
+    {
+      "question": "Should employees be punished for failing phishing tests?",
+      "answer": "No. Punishment stops people reporting, and silence is what turns a contained incident into a breach. Treat repeat clickers as needing support, and recognise reporting publicly."
+    },
+    {
+      "question": "Does security awareness training satisfy ISO 27001?",
+      "answer": "It addresses control A.6.3 in ISO 27001:2022. Auditors ask for completion records, content, frequency and evidence that the programme is reviewed."
+    },
+    {
+      "question": "What should Indian security awareness training cover?",
+      "answer": "Phishing and spear phishing, business email compromise and vendor bank change fraud, UPI and QR code scams, WhatsApp and SMS social engineering, MFA fatigue, password practice, data handling under DPDP, and incident reporting."
+    },
+    {
+      "question": "How long should training sessions be?",
+      "answer": "Short and frequent beats long and rare. Five minutes a month changes behaviour more reliably than a two-hour annual module."
+    },
+    {
+      "question": "Can training replace technical email controls?",
+      "answer": "No. Email filtering should stop most phishing before anyone sees it. Training addresses what gets through, and relying on it alone makes human attention your only control."
     }
   ],
   "soc-1-vs-soc-2-key-differences-for-indian-businesses": [
@@ -467,6 +703,36 @@
       "answer": "The cost of VAPT testing in India varies based on the scope, complexity of the systems, and the depth of the assessment. Contact Aadit Technologies for a customized quote."
     }
   ],
+  "vciso-services-india": [
+    {
+      "question": "What is a vCISO?",
+      "answer": "A virtual or fractional Chief Information Security Officer who provides security leadership on a part-time or retained basis, covering strategy, governance, risk management, board reporting and compliance programme ownership."
+    },
+    {
+      "question": "How many days a month does a vCISO work?",
+      "answer": "Most engagements run three to five days a month. Light-touch governance engagements run one to two days; intensive engagements during a certification push or after an incident run six to ten."
+    },
+    {
+      "question": "Is a vCISO cheaper than a full-time CISO?",
+      "answer": "For organisations that do not need full-time senior security leadership, substantially. The comparison should include recruitment cost, search time and mis-hire risk, not salary alone."
+    },
+    {
+      "question": "Can a vCISO sign off compliance?",
+      "answer": "A vCISO can own and drive a compliance programme and act as the accountable contact for auditors. Formal certification is issued by an accredited certification body, and attestation reports are issued by a CPA firm — a vCISO does not replace either."
+    },
+    {
+      "question": "Does a vCISO replace our IT team?",
+      "answer": "No. A vCISO provides leadership and governance. Your IT or security team continues to run operations, or those operations are outsourced to a managed service."
+    },
+    {
+      "question": "When should we move from a vCISO to a full-time CISO?",
+      "answer": "Generally when the security team is large enough to need full-time leadership, when the regulator expects a full-time executive, or when security becomes core to the product rather than a supporting function."
+    },
+    {
+      "question": "Do we still need a SOC if we have a vCISO?",
+      "answer": "Yes. A vCISO sets direction and owns the risk position. Detection and response is an operational capability that runs continuously, either in-house or through a managed service."
+    }
+  ],
   "vulnerability-scanning-tools-fix-security-gaps-before-hackers-do": [
     {
       "question": "What is a vulnerability scanner?",
@@ -509,6 +775,36 @@
     {
       "question": "What is the difference between a SOC and a NOC?",
       "answer": "A Network Operations Centre watches for availability and performance problems. A Security Operations Centre watches for malicious activity. They use overlapping data and sometimes sit in the same room, but they are looking for different things and escalate to different people."
+    }
+  ],
+  "zero-trust-architecture-india": [
+    {
+      "question": "What is zero trust architecture?",
+      "answer": "A security model that removes implicit trust based on network location. Every access request is verified using identity, device posture and context, on the assumption that an attacker may already be inside the network."
+    },
+    {
+      "question": "Is zero trust a product?",
+      "answer": "No. It is an architectural approach implemented across identity, device, network, application and data controls. Vendors sell components that support it; none deliver it on their own."
+    },
+    {
+      "question": "How long does a zero trust implementation take?",
+      "answer": "A realistic enterprise programme runs 18 to 36 months across phases. Identity-focused early phases deliver meaningful benefit within six months."
+    },
+    {
+      "question": "Where should we start with zero trust?",
+      "answer": "With identity: consolidate identity providers, deploy multi-factor authentication, implement privileged access management, and run access reviews. This delivers the largest improvement for the least disruption."
+    },
+    {
+      "question": "Does zero trust replace VPNs?",
+      "answer": "Over time, generally yes. Zero trust network access grants per-application access rather than the broad network access a VPN provides. Most organisations run both during transition."
+    },
+    {
+      "question": "Does zero trust satisfy ISO 27001 or DPDP?",
+      "answer": "No. It contributes strongly to the access control and monitoring requirements of both, but neither framework is satisfied by architecture alone. Governance, risk assessment and process requirements sit outside it."
+    },
+    {
+      "question": "What is the biggest cause of failed zero trust projects?",
+      "answer": "Legacy applications that cannot support modern authentication, discovered too late in the programme. Inventory them before committing to a timeline."
     }
   ]
 }

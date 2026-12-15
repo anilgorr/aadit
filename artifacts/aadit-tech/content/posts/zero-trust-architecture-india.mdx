@@ -1,0 +1,162 @@
+---
+title: "Zero Trust Architecture for Indian Enterprises: A Practical Roadmap"
+seoTitle: "Zero Trust Architecture for Indian Enterprises: A Roadmap"
+description: "A practical zero trust roadmap for Indian enterprises — where to start, what to sequence, and the mistakes that stall most implementations."
+slug: zero-trust-architecture-india
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+---
+Zero trust is an architectural principle, not a product: never trust a request because of where it came from, always verify it. For Indian enterprises the practical starting point is identity, not network segmentation — and the projects that stall almost always stall on legacy applications that cannot support modern authentication.
+
+## Key takeaways
+
+  - Zero trust is an architectural principle, not a product. Any vendor selling “a zero trust solution” is selling one component of it.
+  - Identity is the first control plane. Strong authentication and least-privilege access deliver most of the early benefit for the least disruption.
+  - Implementations stall most often on legacy applications that cannot support modern authentication, so inventory those before committing to a timeline.
+  - Segmentation delivers the largest reduction in blast radius but is the hardest phase to retrofit, so sequence it after identity.
+  - Zero trust supports but does not by itself satisfy ISO 27001, SOC 2 or DPDP requirements.
+  - A realistic enterprise programme runs 18 to 36 months. Anyone promising zero trust in a quarter is selling a product, not an architecture.
+
+## What does zero trust actually mean?
+
+Traditional network security assumed a trusted interior and a hostile exterior. You hardened the perimeter, and anything inside was broadly trusted. That model failed for reasons that are now obvious: remote work put employees outside the perimeter, cloud put applications outside it, and any attacker who got inside moved freely.
+
+Zero trust replaces location-based trust with verification. Every access request is evaluated on identity, device posture, and context, regardless of where it originates. A request from inside the corporate network gets no more inherent trust than one from a café in another city.
+
+Three principles underpin it:
+
+1.  **Verify explicitly.** Authenticate and authorise every request using all available signals — identity, device health, location, behaviour.
+2.  **Use least-privilege access.** Grant the minimum access needed, for the minimum time.
+3.  **Assume breach.** Design on the assumption that an attacker is already inside. Segment, monitor, and limit what any single compromise can reach.
+
+What zero trust is not: a product you buy. No single vendor delivers it. It is an architecture you move towards over years, and every component vendor in the market now describes their product as a zero trust solution.
+
+## Why are Indian enterprises adopting it now?
+
+Four drivers, in roughly the order they appear in board discussions:
+
+**Hybrid work became permanent.** VPN-based access, designed for occasional remote use, became the primary access path for entire workforces. VPNs grant broad network access once connected, which is precisely what zero trust is designed to eliminate.
+
+**Cloud adoption outpaced the network model.** When applications and data sit with multiple cloud providers and SaaS vendors, there is no perimeter left to defend. The control point has to move to identity.
+
+**Regulatory pressure.** The RBI’s 2026 Directions emphasise resilience and explicit accountability. SEBI CSCRF requires graded controls and continuous monitoring. The DPDP Rules require reasonable security safeguards with access control at their core. None of these mandate zero trust by name, and all of them push in its direction.
+
+**Supply chain and third-party risk.** Contractors, vendors and partners need access to specific systems, not network access. Granting a vendor VPN access to reach one application is exactly the pattern zero trust removes.
+
+## Where should you start?
+
+**Identity.** Not segmentation, not a new firewall, not a product evaluation.
+
+Identity is the first control plane because it delivers the largest security improvement for the least disruption, and because every subsequent phase depends on it. You cannot make context-aware access decisions until you have a reliable, single source of truth about who is making the request.
+
+The identity phase involves:
+
+  - **Consolidating identity providers.** Most enterprises discover they have three or four. Every additional directory is an additional place for a stale account to survive.
+  - **Multi-factor authentication everywhere**, with phishing-resistant factors for privileged accounts. SMS-based MFA is better than nothing and considerably weaker than the alternatives.
+  - **Eliminating shared and service accounts** where possible, and vaulting the rest.
+  - **Privileged access management.** Administrative access granted just in time, for a defined window, with session recording.
+  - **Access reviews.** Periodic certification that each person’s access still matches their role. This finds the accounts that accumulated across role changes.
+
+Most organisations find that identity work alone closes the majority of the attack paths a penetration test would find.
+
+## How do you phase a zero trust rollout?
+
+A realistic enterprise programme runs 18 to 36 months. This sequence minimises disruption and front-loads the benefit.
+
+### Phase 1 — Inventory and identity (months 1–6)
+
+Build the asset and identity inventory. You cannot protect what you have not enumerated, and the inventory invariably surfaces systems nobody owns.
+
+Consolidate identity providers, deploy MFA, implement privileged access management, and run the first access review.
+
+### Phase 2 — Device trust (months 4–10)
+
+Establish device identity and posture checking. Access decisions start to consider whether the device is managed, patched and running endpoint protection.
+
+This phase depends on [endpoint security](/cybersecurity/endpoint-security) coverage being complete. An unmanaged device cannot report posture.
+
+### Phase 3 — Application access (months 8–18)
+
+Replace broad network access with per-application access. Users reach the specific applications they are authorised for, not the network those applications sit on.
+
+This is where legacy applications become the critical path. See the next section.
+
+### Phase 4 — Network segmentation (months 12–30)
+
+Segment the network so that compromise of one segment does not grant access to others. Start with the highest-value assets — the database holding customer data, the domain controllers — rather than attempting uniform microsegmentation.
+
+This phase delivers the largest reduction in blast radius and is the hardest to retrofit, which is why it comes after the phases that deliver value faster. [Firewall and network security](/cybersecurity/firewall-network-security) design is central here.
+
+### Phase 5 — Data-centric controls (months 18–36)
+
+Classify data, apply controls based on sensitivity rather than location, and deploy data loss prevention where the classification supports it.
+
+### Running throughout — monitoring
+
+Zero trust generates a great deal of telemetry, and the architecture assumes breach. Both mean continuous monitoring is not an optional final phase. A [managed SOC](/cybersecurity/managed-soc) should be operating from Phase 1, not bolted on at the end.
+
+## What breaks during implementation?
+
+**Legacy applications.** The single most common cause of a stalled programme. Applications that cannot support SAML or OIDC, that rely on NTLM, or that assume network-level trust will not fit the model. Every enterprise has them, and they are usually the applications that matter most.
+
+Inventory them in Phase 1 and decide early for each one: modernise, wrap in an access proxy, isolate in a tightly controlled segment, or retire. Discovering these in Phase 3 costs you the timeline.
+
+**Service accounts and machine identities.** Non-human identities often outnumber human ones in cloud environments, frequently hold excessive privilege, and are rarely rotated. They need the same treatment as human identities and usually get overlooked until something breaks.
+
+**User experience.** Badly implemented zero trust means authenticating repeatedly throughout the day. Users respond by finding workarounds, which creates new risk. Conditional access — stepping up authentication only when risk signals justify it — is what keeps the programme supported.
+
+**Operational technology and unmanaged devices.** Manufacturing equipment, building systems, medical devices and IoT often cannot run agents or support modern authentication. These need network-level isolation rather than identity-based control.
+
+**Treating it as a product purchase.** The programme that buys a “zero trust platform” in month one and declares the initiative complete has bought one component. The architecture is the work.
+
+## How does zero trust map to compliance requirements?
+
+Zero trust supports compliance substantially without satisfying any framework by itself.
+
+| Requirement                         | Zero trust contribution                                              |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| ISO 27001 Annex A access control    | Directly addresses least privilege, access review, privileged access |
+| SOC 2 logical access criteria       | Strong evidence for access control and authentication criteria       |
+| DPDP reasonable security safeguards | Access control and monitoring are core expectations                  |
+| RBI 2026 Directions                 | Supports resilience and the assume-breach posture                    |
+| SEBI CSCRF                          | Supports protect and detect function requirements                    |
+
+What zero trust does not cover: governance, risk assessment methodology, incident response process, business continuity, vendor management, or the consent and data rights machinery DPDP requires. It is an architectural layer within a compliance programme, not a replacement for one.
+
+Organisations pursuing [ISO 27001 certification](/compliance/iso-27001) alongside a zero trust programme generally find the two reinforce each other — the ISMS provides the governance and the risk methodology, and zero trust provides a large part of the technical control set.
+
+Aadit Technologies provides [cybersecurity consulting](/cybersecurity/consulting) and [risk assessment](/cybersecurity/risk-assessment) services to help Indian enterprises plan and sequence zero trust programmes.
+
+## Frequently asked questions
+
+### What is zero trust architecture?
+
+A security model that removes implicit trust based on network location. Every access request is verified using identity, device posture and context, on the assumption that an attacker may already be inside the network.
+
+### Is zero trust a product?
+
+No. It is an architectural approach implemented across identity, device, network, application and data controls. Vendors sell components that support it; none deliver it on their own.
+
+### How long does a zero trust implementation take?
+
+A realistic enterprise programme runs 18 to 36 months across phases. Identity-focused early phases deliver meaningful benefit within six months.
+
+### Where should we start with zero trust?
+
+With identity: consolidate identity providers, deploy multi-factor authentication, implement privileged access management, and run access reviews. This delivers the largest improvement for the least disruption.
+
+### Does zero trust replace VPNs?
+
+Over time, generally yes. Zero trust network access grants per-application access rather than the broad network access a VPN provides. Most organisations run both during transition.
+
+### Does zero trust satisfy ISO 27001 or DPDP?
+
+No. It contributes strongly to the access control and monitoring requirements of both, but neither framework is satisfied by architecture alone. Governance, risk assessment and process requirements sit outside it.
+
+### What is the biggest cause of failed zero trust projects?
+
+Legacy applications that cannot support modern authentication, discovered too late in the programme. Inventory them before committing to a timeline.

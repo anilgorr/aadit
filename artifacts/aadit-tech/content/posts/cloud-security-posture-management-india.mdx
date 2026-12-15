@@ -1,0 +1,173 @@
+---
+title: "Cloud Security Posture Management for Indian Enterprises"
+seoTitle: "Cloud Security Posture Management for Indian Enterprises"
+description: "What CSPM does, how it differs from CNAPP and CWPP, and how Indian enterprises use it to find cloud misconfigurations before attackers do."
+slug: cloud-security-posture-management-india
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "Cloud"
+---
+Cloud Security Posture Management continuously checks your cloud configuration against security baselines and flags misconfigurations — a publicly readable storage bucket, an over-permissive IAM role, an unencrypted database. It matters because misconfiguration, not sophisticated attack, causes the majority of cloud data exposure.
+
+## Key takeaways
+
+  - CSPM continuously assesses cloud configuration against security baselines and flags misconfigurations before attackers find them.
+  - Cloud breaches are overwhelmingly caused by misconfiguration rather than by flaws in the provider’s infrastructure.
+  - CSPM covers the control plane — configuration and permissions. CWPP covers workloads. CNAPP bundles both with additional capabilities.
+  - A CSPM tool generates findings, not security. Without someone triaging and remediating, it becomes another ignored dashboard.
+  - CSPM produces strong, continuous compliance evidence for ISO 27001, SOC 2 and DPDP.
+  - Identity misconfiguration is the highest-risk category and the one most often deprioritised, because over-permissive roles are rarely visibly broken.
+
+## What is cloud security posture management?
+
+CSPM continuously inspects the configuration of your cloud environments — AWS, Azure, GCP — against security baselines and policy, and reports where configuration diverges.
+
+Typical findings:
+
+  - Storage buckets or blobs readable by the public internet
+  - IAM roles with far broader permissions than the workload needs
+  - Databases accessible from any IP address
+  - Encryption disabled on storage or in transit
+  - Logging or audit trails switched off
+  - Security groups allowing unrestricted inbound access
+  - Unused credentials and access keys that were never rotated
+  - Resources deployed into unapproved regions
+  - Multi-factor authentication missing on privileged cloud accounts
+
+The important word is *continuously*. A point-in-time cloud configuration review tells you about the environment on the day it was done. In an environment where developers deploy daily, that answer expires almost immediately. CSPM runs constantly and catches drift.
+
+## Why do cloud misconfigurations cause so many breaches?
+
+Because the shared responsibility model is widely misread.
+
+Cloud providers secure the infrastructure — the data centres, the hypervisors, the physical network. Customers secure what they put on it: configuration, identity, access, data. Provider infrastructure very rarely fails. Customer configuration fails constantly.
+
+Four structural reasons:
+
+**Defaults are not always secure.** Services are designed for ease of adoption. Secure configuration frequently requires deliberate action.
+
+**Speed is the point of cloud.** A developer can provision a database in ninety seconds. Secure configuration takes longer than insecure configuration, and under delivery pressure the quick path wins.
+
+**Permissions accumulate.** A role is granted broad permissions during development “to get it working” and never narrowed. Nothing breaks, so nobody revisits it.
+
+**Visibility is poor.** Most enterprises have more cloud accounts than they can list. Shadow accounts created for a project and never decommissioned are common, and nobody is monitoring them.
+
+The compounding factor is that a cloud misconfiguration is immediately reachable. An over-permissive storage bucket is exposed to the entire internet the moment it is created. There is no perimeter to cross first.
+
+## How does CSPM differ from CWPP and CNAPP?
+
+The acronyms overlap and vendors use them loosely.
+
+|                 | CSPM                                                       | CWPP                                                   | CNAPP                                                                                   |
+| --------------- | ---------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Focus           | Cloud configuration and control plane                      | Workloads — VMs, containers, serverless                | Both, plus more                                                                         |
+| Finds           | Misconfigurations, excessive permissions, compliance drift | Vulnerabilities, malware, runtime threats in workloads | Across the full stack                                                                   |
+| Operates on     | Cloud provider APIs                                        | Agents or runtime sensors in workloads                 | Both                                                                                    |
+| Example finding | A storage bucket open to the internet                      | An unpatched library in a running container            | An internet-exposed container with a critical vulnerability and an over-permissive role |
+
+**CSPM** looks at how the cloud is configured. **CWPP** looks at what is running inside it. **CNAPP** is the market’s consolidation of both, usually with identity analysis, infrastructure-as-code scanning and runtime protection.
+
+For an organisation starting out, CSPM is the right first step. Misconfiguration is the larger and more immediate exposure, CSPM is faster to deploy because it needs no agents, and it produces results in days rather than months.
+
+## What should CSPM detect?
+
+A useful implementation covers, roughly in order of risk:
+
+**Identity and access** Over-permissive roles, unused credentials, missing MFA on privileged accounts, cross-account trust relationships, long-lived access keys.
+
+**Data exposure** Public storage, unencrypted data at rest, databases reachable from the internet, snapshots shared publicly.
+
+**Network** Security groups allowing unrestricted inbound access, missing segmentation, unencrypted traffic, exposed management ports.
+
+**Logging and monitoring** Audit logging disabled, logs not centralised, retention below requirement — the CERT-In Directions require 180 days of rolling logs.
+
+**Compliance drift** Divergence from CIS benchmarks or your own baseline, resources outside approved regions, untagged resources with no identifiable owner.
+
+Identity is the category to prioritise. It is simultaneously the highest-risk and the most deprioritised, because an over-permissive role never appears broken. Nothing fails. There is no alert. It simply sits there until someone uses it.
+
+## How does CSPM fit with a managed SOC?
+
+CSPM finds misconfigurations. It does not detect an attacker exploiting one.
+
+The distinction is important:
+
+|                   | CSPM                         | Managed SOC                       |
+| ----------------- | ---------------------------- | --------------------------------- |
+| Question answered | Is this configured securely? | Is something happening right now? |
+| Timing            | Before exploitation          | During and after                  |
+| Output            | Findings to remediate        | Alerts to investigate             |
+| Acts on           | Configuration state          | Activity and behaviour            |
+
+An open storage bucket is a CSPM finding. Someone downloading 400GB from that bucket at 3am is a SOC detection. You need both, and the strongest configuration feeds one into the other — CSPM findings give the SOC context about which assets are exposed and therefore which activity matters most.
+
+Organisations that deploy CSPM alone commonly end up with thousands of findings and no capacity to act on them. The tool reports; someone has to triage, prioritise and remediate. Without that, it becomes another dashboard nobody opens — the same failure mode as an unmonitored SIEM.
+
+Aadit’s [managed SOC services](/cybersecurity/managed-soc) cover cloud control plane telemetry alongside endpoint and network, so that configuration exposure and active exploitation are handled together. [Cloud infrastructure management](/it-managed-services/cloud-infrastructure) covers the remediation side.
+
+## How does CSPM support compliance evidence?
+
+Unusually well, because it produces continuous rather than point-in-time evidence.
+
+| Framework           | What CSPM supports                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| ISO 27001:2022      | A.5.23 cloud services, A.8.9 configuration management, A.8.16 monitoring activities |
+| SOC 2               | Logical access and change management criteria, with continuous evidence             |
+| DPDP                | Encryption, access control and logging as reasonable security safeguards            |
+| RBI 2026 Directions | Configuration assurance and continuous control monitoring                           |
+| SEBI CSCRF          | Protect and detect function requirements                                            |
+| PCI DSS             | Configuration standards and network control requirements                            |
+
+The advantage over periodic assessment is the one auditors notice. A configuration review conducted in March demonstrates compliance in March. CSPM demonstrates it continuously, with a record of when drift occurred and when it was corrected. That record is stronger evidence than any point-in-time report.
+
+ISO 27001:2022 made this more relevant by adding A.8.9 configuration management and A.5.23 cloud services as explicit controls. Organisations pursuing [ISO 27001 certification](/compliance/iso-27001) with significant cloud estates find CSPM close to the natural way to evidence both.
+
+## What should you look for in a CSPM implementation?
+
+| Consideration                   | What matters                                                                            |
+| ------------------------------- | --------------------------------------------------------------------------------------- |
+| Multi-cloud coverage            | Depth per provider, not just a logo on the website                                      |
+| Deployment effort               | Agentless, API-based deployment should take days, not months                            |
+| Noise management                | Risk-based prioritisation. A tool reporting 4,000 undifferentiated findings is unusable |
+| Remediation guidance            | Specific, actionable steps rather than a link to provider documentation                 |
+| Auto-remediation                | Available, but introduce it carefully — automatic changes in production need guardrails |
+| Infrastructure-as-code scanning | Catches misconfiguration before deployment, which is far cheaper than after             |
+| Compliance mapping              | Pre-built mappings to ISO 27001, SOC 2, CIS and PCI DSS                                 |
+| Integration                     | Feeds into your SIEM or SOC rather than existing as a separate console                  |
+
+The noise point determines success or failure. Every CSPM deployment produces a large initial finding count — frequently thousands. Without risk-based prioritisation, teams triage for two weeks, lose momentum, and abandon it. Agree the first-90-days scope before deployment: close everything internet-exposed, then everything identity-related, then the rest.
+
+Aadit Technologies provides [cloud infrastructure services](/it-managed-services/cloud-infrastructure), [risk assessment](/cybersecurity/risk-assessment) and [managed SOC services](/cybersecurity/managed-soc) for Indian enterprises securing cloud environments.
+
+## Frequently asked questions
+
+### What is CSPM?
+
+Cloud Security Posture Management — tooling that continuously assesses cloud configuration against security baselines and flags misconfigurations such as public storage, over-permissive IAM roles and disabled encryption.
+
+### What is the difference between CSPM and CNAPP?
+
+CSPM focuses on cloud configuration and the control plane. CNAPP bundles CSPM with workload protection, identity analysis and often runtime protection into a single platform.
+
+### Do we need CSPM if we use AWS or Azure native security tools?
+
+Native tools provide a useful baseline. Dedicated CSPM typically adds multi-cloud coverage, deeper policy customisation, better prioritisation and compliance mapping. Organisations on a single cloud with modest estates often start with native tooling.
+
+### Does CSPM replace penetration testing?
+
+No. CSPM identifies configuration weaknesses from the outside in. Penetration testing establishes what an attacker could actually achieve by exploiting them, including through application logic that CSPM cannot see.
+
+### Does CSPM detect active attacks?
+
+No. CSPM reports configuration state. Detecting exploitation requires monitoring of activity and behaviour, which is what a SOC provides.
+
+### How long does CSPM deployment take?
+
+Agentless CSPM connects to cloud provider APIs and produces initial findings within days. Remediating the initial backlog takes considerably longer and should be scoped before deployment.
+
+### Does CSPM help with ISO 27001?
+
+Yes, particularly A.5.23 cloud services, A.8.9 configuration management and A.8.16 monitoring activities in the 2022 edition, and it produces continuous evidence rather than point-in-time.
