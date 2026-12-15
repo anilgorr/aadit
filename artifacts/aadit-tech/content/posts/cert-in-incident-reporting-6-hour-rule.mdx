@@ -1,0 +1,179 @@
+---
+title: "CERT-In 6-Hour Incident Reporting: A Practical Compliance Guide"
+seoTitle: "CERT-In 6-Hour Incident Reporting: A Compliance Guide"
+description: "How to meet CERT-In's six-hour incident reporting requirement — what counts as a reportable incident, what to submit, and how to detect in time."
+slug: cert-in-incident-reporting-6-hour-rule
+publishedAt: 2026-12-15
+author:
+  name: "Aadit Technologies"
+  role: "Editorial Team"
+tags:
+  - "Cybersecurity"
+  - "Compliance"
+  - "Incident Response"
+---
+CERT-In requires organisations in India to report specified cyber incidents within six hours of noticing them or being brought to notice. The clock starts at detection, not at confirmation. Meeting it is a detection problem before it is a reporting problem.
+
+## Key takeaways
+
+  - The six-hour clock starts when an incident is detected or brought to your notice, not when it is confirmed or fully understood.
+  - The reportable incident list is broader than most organisations assume, covering unauthorised access, data breaches, and attacks on cloud and IoT systems.
+  - Reporting within six hours is a detection problem first. An organisation without continuous monitoring will usually discover incidents well outside the window.
+  - Logs for all ICT systems must be maintained on a rolling 180-day basis.
+  - System clocks must be synchronised to NIC or NPL network time protocol servers, because unsynchronised logs cannot establish an incident timeline.
+  - Non-compliance is punishable under Section 70B(7) of the Information Technology Act, 2000.
+
+## What does CERT-In’s six-hour rule actually require?
+
+The Indian Computer Emergency Response Team issued Directions under Section 70B(6) of the Information Technology Act, 2000 on 28 April 2022, numbered 20(3)/2022-CERT-In. They took effect sixty days later, in late June 2022.
+
+The Directions impose four obligations:
+
+1.  **Report specified cyber incidents within six hours** of noticing them or being brought to notice.
+2.  **Maintain logs of all ICT systems** for a rolling period of 180 days.
+3.  **Synchronise system clocks** to network time protocol servers operated by the National Informatics Centre or the National Physical Laboratory, or to servers traceable to them.
+4.  **Retain customer records for five years** — applicable to data centres, virtual private server providers, cloud service providers and VPN service providers.
+
+The Directions apply to service providers, intermediaries, data centres, body corporates and government organisations. In practice that is nearly every organisation operating IT systems in India.
+
+## When does the six-hour clock start?
+
+At the point of noticing, or of being brought to notice by a third party.
+
+This is the single most misunderstood element of the Directions, and the misunderstanding is expensive. The clock does not start when:
+
+  - The incident is confirmed as genuine
+  - The scope has been established
+  - Your incident response team has convened
+  - Management has approved the report
+  - You have worked out what to say
+
+If a monitoring alert at 02:00 indicates unauthorised access, the deadline is 08:00. If a customer emails at 14:00 to say their data appears to be circulating, the deadline is 20:00. If a security researcher discloses a breach to you, the clock starts when their message reaches you.
+
+The implication is that you report on incomplete information. This is intended. CERT-In would rather receive an early report with gaps than a complete report two days later. Build the process to submit what is known within the window and supplement afterwards, rather than waiting for certainty.
+
+## Which incidents are reportable?
+
+The Directions annex a list of reportable incident types. It is considerably broader than the “major breach” most organisations have in mind, and includes:
+
+  - Targeted scanning or probing of critical networks and systems
+  - Compromise of critical systems or information
+  - Unauthorised access to IT systems or data
+  - Defacement of a website, or intrusion into a website such as inserting malicious code or external links
+  - Malicious code attacks, including ransomware, and the spread of a virus or worm
+  - Attacks on servers — database, mail, DNS — and on network devices such as routers
+  - Identity theft, spoofing and phishing attacks
+  - Denial of service and distributed denial of service attacks
+  - Attacks on critical infrastructure, SCADA, operational technology systems and wireless networks
+  - Attacks on applications, including e-governance and e-commerce applications
+  - Data breach and data leak
+  - Attacks on Internet of Things devices and associated systems and networks
+  - Attacks or incidents affecting digital payment systems
+  - Attacks through malicious mobile applications
+  - Fake mobile applications
+  - Unauthorised access to social media accounts
+  - Attacks or malicious activity affecting cloud computing systems, servers, software and applications
+  - Attacks or malicious activity affecting systems related to big data, blockchain, virtual assets, robotics, 3D and 4D printing, additive manufacturing and drones
+  - Attacks or malicious activity affecting artificial intelligence and machine learning systems
+
+Two entries deserve attention because they surprise people.
+
+**Targeted scanning or probing of critical networks is reportable.** Not a successful intrusion — scanning. Organisations that treat perimeter scanning as background noise should review how they classify it against this list.
+
+**Attacks affecting cloud systems are explicitly included.** Hosting a workload with a cloud provider does not transfer the reporting obligation. The provider secures its infrastructure; you remain responsible for reporting incidents affecting your systems on it.
+
+Verify the complete current list in the Directions themselves before finalising your internal classification policy.
+
+## What information must the report contain?
+
+CERT-In publishes a reporting format. In broad terms a report covers:
+
+  - Time of occurrence and time of detection
+  - The affected systems, networks and applications
+  - The nature of the incident, mapped to the reportable categories
+  - Symptoms observed and the detection method
+  - Known impact, including whether personal data was involved
+  - Actions taken so far
+  - Contact details for the person handling the incident
+
+Reports may be submitted by email, phone or the online portal. Settle this in advance. An organisation deciding at 03:00 who submits the report, from which address, and who approves it will not meet the window.
+
+Draft the report template now, pre-fill the static fields, and store it where the on-call team can reach it.
+
+## What are the log retention and clock synchronisation requirements?
+
+### Logs
+
+All ICT systems must have logging enabled, and logs must be maintained on a rolling 180-day basis. Sources differ on whether the Directions require logs to be stored within India or to be accessible and producible from within India — confirm the exact wording against the Directions before designing your architecture, because the two standards have very different implications for a cloud-hosted logging stack.
+
+Logs must be producible to CERT-In when ordered. “We have logs” and “we can produce the relevant logs for a specific window on request” are different capabilities, and only the second satisfies the requirement.
+
+### Clock synchronisation
+
+All ICT system clocks must be synchronised to NTP servers operated by the National Informatics Centre or the National Physical Laboratory, or to servers traceable to them.
+
+This looks like housekeeping. It is not. An incident investigation reconstructs a sequence of events across firewall, application, database and endpoint logs. If those systems disagree about the time by even a few minutes, the sequence cannot be established, and an investigator cannot determine whether the database query preceded or followed the authentication event. Unsynchronised clocks do not merely complicate an investigation — they can make it impossible to reach a conclusion.
+
+## How do you detect incidents fast enough to report in time?
+
+Six hours is not a documentation requirement. It is a detection requirement wearing a documentation requirement’s clothes.
+
+A business-hours security function covers roughly 45 of the 168 hours in a week. Intrusions are not distributed to suit that pattern — attackers deliberately choose evenings, weekends and public holidays. An incident starting on a Friday evening will, under business-hours coverage, be found on Monday.
+
+Meeting the obligation reliably needs four things:
+
+**1. Continuous monitoring.** Coverage across the estate at all hours, including cloud workloads, SaaS and third-party-hosted systems. A SIEM platform collects the telemetry — see [what SIEM is](/glossary/siem) for how that works — but a platform alone produces alerts nobody triages.
+
+**2. Analyst triage.** Someone able to distinguish a genuine incident from noise, at 3am. This is the component organisations most often lack, and the reason most outsource it. Running a genuine 24/7 function requires analyst coverage across at least three shifts plus leave and attrition.
+
+**3. A rehearsed reporting workflow.** The form pre-drafted, the submission route tested, the approver identified, and alternates named.
+
+**4. A defined classification policy.** Written in advance, mapping the categories in the Directions to your own alert types, so the on-call analyst does not have to interpret the Directions during an incident.
+
+Aadit provides [managed SOC services](/cybersecurity/managed-soc) built around these reporting windows, with [incident response services](/cybersecurity/incident-response) for containment and investigation once something is confirmed.
+
+## What happens if you miss the window?
+
+Non-compliance with the Directions is an offence under Section 70B(7) of the Information Technology Act, 2000, punishable with imprisonment for a term which may extend to one year, a fine which may extend to one lakh rupees, or both.
+
+The regulatory consequence is one dimension. Two others matter in practice.
+
+**Failing to report compounds the incident.** If a breach becomes public and it emerges that it was not reported, the organisation’s position is substantially worse than if it had reported promptly and incompletely.
+
+**Overlapping obligations.** An incident involving personal data may trigger both the CERT-In six-hour window and, once the relevant DPDP provisions are in force, notification to the Data Protection Board within 72 hours and to affected individuals without delay. The windows differ, the recipients differ, and both run from the same detection event. A single incident classification process should trigger both.
+
+Aadit Technologies provides [managed SOC services](/cybersecurity/managed-soc) and [incident response support](/cybersecurity/incident-response) designed around India’s regulatory reporting windows.
+
+## Frequently asked questions
+
+### Who has to report incidents to CERT-In?
+
+Service providers, intermediaries, data centres, body corporates and government organisations operating in India. In practice this covers nearly every organisation running IT systems in India.
+
+### When does the six-hour reporting window start?
+
+When the incident is noticed or brought to your notice, not when it is confirmed, scoped or understood.
+
+### Which incidents must be reported to CERT-In?
+
+The Directions annex a list that includes unauthorised access, data breaches, ransomware and malicious code, website defacement, denial of service attacks, phishing, targeted scanning of critical networks, and attacks affecting cloud, IoT, digital payment and AI systems.
+
+### How long must logs be retained under the CERT-In Directions?
+
+Logs of all ICT systems must be maintained on a rolling 180-day basis and produced to CERT-In when ordered.
+
+### What is the penalty for failing to report an incident?
+
+Non-compliance is punishable under Section 70B(7) of the Information Technology Act, 2000, with imprisonment of up to one year, a fine of up to one lakh rupees, or both.
+
+### Does CERT-In reporting apply to cloud and SaaS providers?
+
+Yes. Cloud service providers are explicitly within scope, and attacks affecting cloud systems are listed as reportable. Organisations using cloud services remain responsible for reporting incidents affecting their own systems.
+
+### Do we have to report an incident we have already contained?
+
+Yes. The obligation is triggered by noticing the incident, not by whether it was successfully contained.
+
+### How does CERT-In reporting interact with DPDP breach notification?
+
+They are separate obligations with different windows and recipients. A single incident involving personal data can trigger both, so your classification process should assess both at the same time.
