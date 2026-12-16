@@ -49,8 +49,11 @@ const MENUS: Record<
     label: "Industries",
     items: [
       { title: "Startups & Scaleups", href: "/industries/startups", desc: "Security that closes enterprise deals." },
-      { title: "Healthcare & BFSI", href: "/industries/healthcare-bfsi", desc: "Regulatory-grade security for regulated sectors." },
+      { title: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Protect patient data without disrupting care." },
       { title: "E-commerce & Fintech", href: "/industries/ecommerce-fintech", desc: "Secure every transaction, at any scale." },
+      { title: "Banking, Financial Services & Insurance", href: "/industries/bfsi", desc: "Regulatory-grade security for regulated finance." },
+      { title: "SaaS & Technology", href: "/industries/saas-technology", desc: "Answer the security review before it stalls the deal." },
+      { title: "Mid-sized Businesses", href: "/industries/mid-sized-businesses", desc: "IT that keeps up with the business." },
     ],
   },
   resources: {

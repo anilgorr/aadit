@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/industries',
   title: 'Industries We Serve',
   description:
-    'Tailored cybersecurity and compliance for startups, healthcare & BFSI, and e-commerce & fintech — mapped to the regulations each industry must meet.',
+    'Cybersecurity, compliance and managed IT for startups, healthcare, BFSI, e-commerce and fintech, SaaS and growing mid-sized businesses.',
 })
 
 export default function IndustriesPage() {
@@ -53,7 +53,7 @@ export default function IndustriesPage() {
         </Section>
 
         <Section>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((industry) => (
               <Link key={industry.slug} href={`/industries/${industry.slug}`} className="group">
                 <Card className="flex h-full flex-col p-8 transition-colors hover:border-primary/50">

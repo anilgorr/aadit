@@ -43,7 +43,7 @@ const descriptions = {
 const minima = {
   cybersecurity: 1200, compliance: 1200, "it-managed-services": 1200,
   glossary: 800, industries: 600, "compare/soc-2-vs-iso-27001": 1200,
-  "industries/startups": 800, "industries/healthcare-bfsi": 800, "industries/ecommerce-fintech": 800,
+  "industries/startups": 800, "industries/healthcare": 800, "industries/bfsi": 800, "industries/saas-technology": 800, "industries/mid-sized-businesses": 800, "industries/ecommerce-fintech": 800,
   ...Object.fromEntries(["vapt", "soc", "siem", "iso-27001", "gdpr", "pci-dss", "hipaa", "soc-2"].map((s) => [`glossary/${s}`, 800])),
 }
 function schemas(html) {

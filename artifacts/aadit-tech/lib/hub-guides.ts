@@ -63,7 +63,10 @@ export const HUB_GUIDES: Record<Hub, EditorialSection[]> = {
 function industryLinks() {
   return [
     { href: "/industries/startups", label: "Startups and scaleups" },
-    { href: "/industries/healthcare-bfsi", label: "Healthcare and BFSI" },
+    { href: "/industries/healthcare", label: "Healthcare and life sciences" },
     { href: "/industries/ecommerce-fintech", label: "E-commerce and fintech" },
+    { href: "/industries/bfsi", label: "Banking, financial services and insurance" },
+    { href: "/industries/saas-technology", label: "SaaS and technology companies" },
+    { href: "/industries/mid-sized-businesses", label: "Growing mid-sized businesses" },
   ]
 }

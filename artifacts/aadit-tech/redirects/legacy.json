@@ -23,5 +23,10 @@
     "source": "/managed-services-in-india-empowering-business-growth",
     "destination": "/it-managed-services/managed-it-services",
     "permanent": true
+  },
+  {
+    "source": "/industries/healthcare-bfsi",
+    "destination": "/industries/healthcare",
+    "permanent": true
   }
 ]

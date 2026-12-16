@@ -205,8 +205,8 @@ export const HUB_LINK_PARAGRAPHS: Record<string, LinkPart[]> = {
 }
 
 export const INDUSTRY_LINK_PARAGRAPHS: Record<string, LinkPart[]> = {
-  "healthcare-bfsi": [
-    "Healthcare and BFSI organisations typically need ",
+  "healthcare": [
+    "Healthcare and life sciences organisations typically need ",
     {
       "href": "/compliance/hipaa",
       "text": "HIPAA compliance"
@@ -221,7 +221,61 @@ export const INDUSTRY_LINK_PARAGRAPHS: Record<string, LinkPart[]> = {
       "href": "/cybersecurity/managed-soc",
       "text": "managed SOC"
     },
+    " covering the systems that hold patient data."
+  ],
+  "bfsi": [
+    "BFSI organisations typically need ",
+    {
+      "href": "/compliance/pci-dss",
+      "text": "PCI DSS compliance"
+    },
+    ", ",
+    {
+      "href": "/compliance/iso-27001",
+      "text": "ISO 27001 certification"
+    },
+    " and a monitored ",
+    {
+      "href": "/cybersecurity/managed-soc",
+      "text": "managed SOC"
+    },
     " to meet RBI and CERT-In reporting obligations."
+  ],
+  "saas-technology": [
+    "SaaS and technology companies are usually asked for ",
+    {
+      "href": "/compliance/soc2",
+      "text": "SOC 2"
+    },
+    " or ",
+    {
+      "href": "/compliance/iso-27001",
+      "text": "ISO 27001"
+    },
+    ", supported by a recent ",
+    {
+      "href": "/cybersecurity/vapt",
+      "text": "penetration test"
+    },
+    " of the product."
+  ],
+  "mid-sized-businesses": [
+    "Growing mid-sized businesses typically start with ",
+    {
+      "href": "/it-managed-services/managed-it-services",
+      "text": "managed IT services"
+    },
+    " and ",
+    {
+      "href": "/it-managed-services/helpdesk-support",
+      "text": "help desk support"
+    },
+    ", then add ",
+    {
+      "href": "/it-managed-services/backup-disaster-recovery",
+      "text": "backup and disaster recovery"
+    },
+    " and security monitoring."
   ],
   "ecommerce-fintech": [
     "E-commerce and fintech businesses handling cardholder data need ",

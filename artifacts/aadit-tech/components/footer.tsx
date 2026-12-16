@@ -52,8 +52,11 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
     heading: "Industries",
     links: [
       { label: "Startups & Scaleups", href: "/industries/startups" },
-      { label: "Healthcare & BFSI", href: "/industries/healthcare-bfsi" },
+      { label: "Healthcare & Life Sciences", href: "/industries/healthcare" },
       { label: "E-commerce & Fintech", href: "/industries/ecommerce-fintech" },
+      { label: "BFSI", href: "/industries/bfsi" },
+      { label: "SaaS & Technology", href: "/industries/saas-technology" },
+      { label: "Mid-sized Businesses", href: "/industries/mid-sized-businesses" },
     ],
   },
   {

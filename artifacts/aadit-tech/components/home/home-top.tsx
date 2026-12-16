@@ -19,7 +19,7 @@ const HREF: Record<string, string> = {
   HIPAA: '/compliance/hipaa',
   GDPR: '/compliance/gdpr',
   'DPDP Act': '/compliance/dpdp-act',
-  'RBI cybersecurity guidelines': '/industries/healthcare-bfsi',
+  'RBI cybersecurity guidelines': '/industries/bfsi',
   'SOC 2 readiness checklist': '/resources/soc-2-checklist',
   'Gap assessment': '/compliance',
   'Auditor coordination': '/compliance',
