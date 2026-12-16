@@ -1165,7 +1165,7 @@ export function HomeIndustries() {
         </Link>
         <Link
           className="c-tile"
-          href="/industries/healthcare-bfsi"
+          href="/industries/healthcare"
           style={{
             background: '#FFFFFF',
             border: '1px solid #D3DDF0',
@@ -1310,7 +1310,7 @@ export function HomeIndustries() {
         </Link>
         <Link
           className="c-tile"
-          href="/industries/healthcare-bfsi"
+          href="/industries/bfsi"
           style={{
             background: '#FFFFFF',
             border: '1px solid #D3DDF0',
@@ -1393,7 +1393,7 @@ export function HomeIndustries() {
         </Link>
         <Link
           className="c-tile"
-          href="/industries"
+          href="/industries/saas-technology"
           style={{
             background: '#FFFFFF',
             border: '1px solid #D3DDF0',
@@ -1453,7 +1453,7 @@ export function HomeIndustries() {
         </Link>
         <Link
           className="c-tile"
-          href="/it-managed-services"
+          href="/industries/mid-sized-businesses"
           style={{
             background: '#FFFFFF',
             border: '1px solid #D3DDF0',

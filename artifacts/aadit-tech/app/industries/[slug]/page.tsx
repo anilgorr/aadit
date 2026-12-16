@@ -88,7 +88,7 @@ export default async function IndustryPage({ params }: PageParams) {
           <div className="mb-14 text-center">
             <h2 className="text-3xl font-bold">Security &amp; Compliance Concerns</h2>
             <p className="mt-4 text-muted-foreground">
-              The challenges we help {industry.title.toLowerCase()} address.
+              The challenges we help {industry.audience ?? industry.title.toLowerCase()} address.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
