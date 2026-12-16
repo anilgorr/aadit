@@ -24,6 +24,7 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "startups",
     title: "Startups & Scaleups",
+    audience: "startups and scaleups",
     metaDescription:
       "Security and compliance built for startups — pass enterprise security reviews, achieve SOC 2 and ISO 27001, and win customer trust without slowing down.",
     tagline: "Move fast without breaking trust.",
@@ -124,6 +125,7 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "ecommerce-fintech",
     title: "E-commerce & Fintech",
+    audience: "e-commerce and fintech companies",
     metaDescription:
       "Security and compliance for e-commerce and fintech — PCI DSS, GDPR, fraud prevention, application security testing, and resilient cloud infrastructure.",
     tagline: "Secure every transaction, at any scale.",
