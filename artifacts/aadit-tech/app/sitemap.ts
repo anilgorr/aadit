@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: new Date(home.updatedAt), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/about"), lastModified: new Date("2026-08-24"), changeFrequency: "yearly", priority: 0.7 },
+    { url: absoluteUrl("/certifications"), lastModified: new Date("2026-12-23"), changeFrequency: "yearly", priority: 0.7 },
     { url: absoluteUrl("/contact"), lastModified: new Date("2026-08-24"), changeFrequency: "yearly", priority: 0.7 },
     { url: absoluteUrl("/careers"), lastModified: new Date("2026-08-24"), changeFrequency: "monthly", priority: 0.4 },
     { url: absoluteUrl("/case-studies"), lastModified: new Date("2026-08-24"), changeFrequency: "monthly", priority: 0.5 },
