@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import '../../styles/home.css'
 import '../../styles/service.css'
 import { manrope } from '@/lib/fonts'
@@ -242,48 +243,100 @@ export default function CertificationsPage() {
           return (
             <section key={cert.id} id={cert.id} style={WRAP}>
               <h2 style={H2}>{cert.heading}</h2>
-              <dl
+              <div
                 style={{
-                  margin: '32px 0 0',
-                  background: '#FFFFFF',
-                  border: '2px solid #33589A',
-                  borderRadius: '24px',
-                  boxShadow: '14px 14px 0 #CFE0FB',
-                  padding: '8px 28px',
-                  maxWidth: '900px',
+                  marginTop: '32px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'flex-start',
+                  gap: '48px',
                 }}
               >
-                {rows
-                  .filter((row): row is [string, string] => Boolean(row[1]))
-                  .map(([label, value], i) => (
-                    <div
-                      key={label}
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: '4px 24px',
-                        padding: '16px 0',
-                        borderTop: i ? '1px solid #D3DDF0' : 'none',
-                      }}
-                    >
-                      <dt
+                <dl
+                  style={{
+                    flex: '1.5 1 520px',
+                    minWidth: 0,
+                    margin: 0,
+                    background: '#FFFFFF',
+                    border: '2px solid #33589A',
+                    borderRadius: '24px',
+                    boxShadow: '14px 14px 0 #CFE0FB',
+                    padding: '8px 28px',
+                  }}
+                >
+                  {rows
+                    .filter((row): row is [string, string] => Boolean(row[1]))
+                    .map(([label, value], i) => (
+                      <div
+                        key={label}
                         style={{
-                          flex: '0 0 240px',
-                          fontWeight: 600,
-                          fontSize: '15px',
-                          color: '#33589A',
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          gap: '4px 24px',
+                          padding: '16px 0',
+                          borderTop: i ? '1px solid #D3DDF0' : 'none',
                         }}
                       >
-                        {label}
-                      </dt>
-                      <dd
-                        style={{ flex: '1 1 300px', margin: 0, fontSize: '17px', fontWeight: 600 }}
-                      >
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-              </dl>
+                        <dt
+                          style={{
+                            flex: '0 0 240px',
+                            fontWeight: 600,
+                            fontSize: '15px',
+                            color: '#33589A',
+                          }}
+                        >
+                          {label}
+                        </dt>
+                        <dd
+                          style={{
+                            flex: '1 1 300px',
+                            margin: 0,
+                            fontSize: '17px',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {value}
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+                {cert.image && (
+                  <figure style={{ flex: '1 1 300px', maxWidth: '380px', margin: 0 }}>
+                    <a
+                      href={cert.image}
+                      target="_blank"
+                      rel="noopener"
+                      className="c-svc"
+                      style={{
+                        display: 'block',
+                        border: '1px solid #D3DDF0',
+                        borderRadius: '16px',
+                        overflow: 'hidden',
+                        background: '#FFFFFF',
+                      }}
+                    >
+                      <Image
+                        src={cert.image}
+                        alt={`${cert.heading} certificate ${cert.certificateNumber} issued to ${cert.entity} by ${cert.body}`}
+                        width={1048}
+                        height={1456}
+                        sizes="(max-width: 700px) 100vw, 380px"
+                        style={{ display: 'block', width: '100%', height: 'auto' }}
+                      />
+                    </a>
+                    <figcaption
+                      style={{
+                        marginTop: '12px',
+                        fontSize: '14px',
+                        lineHeight: 1.55,
+                        color: '#44537A',
+                      }}
+                    >
+                      {cert.imageCaption}
+                    </figcaption>
+                  </figure>
+                )}
+              </div>
 
               <div style={{ ...NARROW, marginTop: '56px' }}>
                 <h3 style={H3}>Certified scope</h3>

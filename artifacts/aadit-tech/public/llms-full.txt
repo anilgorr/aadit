@@ -368,6 +368,7 @@ Original issue date 16 May 2025
 Current status Active
 Recertification due 15 May 2028
 Statement of Applicability Version 1.0
+Certificate AMER27161 as issued on 16 May 2025. The surveillance audit due after that date has been completed; the current copy is available on request.
 Certified scope
 Information Security Management System for cloud services, security services, managed services, licensing and SharePoint development.
 
