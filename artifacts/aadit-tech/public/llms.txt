@@ -23,6 +23,7 @@ Full plain-text content: /llms-full.txt
 ## Canonical pages
 - [Aadit Technologies | Cybersecurity, Compliance & IT Services](https://aadit.net)
 - [About Our Security Team | Aadit Technologies](https://aadit.net/about)
+- [Our Certifications — ISO 27001:2022 | Aadit Technologies](https://aadit.net/certifications)
 - [Contact Us | Aadit Technologies](https://aadit.net/contact)
 - [Cybersecurity Careers | Aadit Technologies](https://aadit.net/careers)
 - [Client Case Studies | Aadit Technologies](https://aadit.net/case-studies)

@@ -164,6 +164,17 @@ export function organizationSchema() {
       },
     ],
     hasOfferCatalog: { '@id': OFFER_CATALOG_ID },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certification',
+      name: 'ISO/IEC 27001:2022',
+      identifier: 'AMER27161',
+      recognizedBy: {
+        '@type': 'Organization',
+        name: 'Americo Quality Standards Registech Pvt. Ltd.',
+      },
+      url: absoluteUrl('/certifications'),
+    },
     // Only emitted when real profile URLs are configured (never invented).
     ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
   }

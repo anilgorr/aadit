@@ -219,6 +219,14 @@ export default function AboutPage() {
                 leadership team committed to the same values Guruprasad instilled: integrity,
                 technical excellence, and relentless focus on the client.
               </p>
+              <p>
+                Aadit Technologies is certified to ISO/IEC 27001:2022 for its information security
+                management system. Full details are on our{' '}
+                <Link href="/certifications" className="font-medium text-primary underline underline-offset-4">
+                  certifications page
+                </Link>
+                .
+              </p>
             </div>
 
             <Card className="mt-10 border-primary/20 bg-primary/5 p-8">

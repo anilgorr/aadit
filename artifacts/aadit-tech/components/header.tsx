@@ -64,6 +64,7 @@ const MENUS: Record<
       { title: "Whitepapers", href: "/whitepapers", desc: "In-depth research and guidance." },
       { title: "Case Studies", href: "/case-studies", desc: "Our approach to sharing approved client work." },
       { title: "SOC 2 vs ISO 27001", href: "/compare/soc-2-vs-iso-27001", desc: "A practical compliance comparison." },
+      { title: "Certifications", href: "/certifications", desc: "Our ISO/IEC 27001:2022 certificate, scope and verification." },
     ],
   },
 }

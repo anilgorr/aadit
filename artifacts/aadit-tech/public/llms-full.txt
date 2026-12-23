@@ -245,6 +245,7 @@ India's businesses were facing world-class cyber threats but struggling to find 
 It was this gap that Guruprasad N. Joshi set out to close. A technology professional with deep roots in IT infrastructure — having worked at HARMAN International and Aditi Technologies — Guruprasad founded Aadit Technologies in Bangalore on 12 January 2017. His vision was straightforward but powerful: build a cybersecurity company that treats every client's security posture as if it were its own.
 Under his founding leadership, Aadit grew from a small Bangalore team into a full-spectrum security partner protecting over 50 organisations across India's most digitally active sectors — from fintech and healthcare to e-commerce and enterprise IT.
 Today, Aadit Technologies continues to honour that founding mission, led by a leadership team committed to the same values Guruprasad instilled: integrity, technical excellence, and relentless focus on the client.
+Aadit Technologies is certified to ISO/IEC 27001:2022 for its information security management system. Full details are on our certifications page .
 
 In Loving Memory
 Guruprasad N. Joshi
@@ -332,6 +333,86 @@ Our team holds certifications including CISSP, CEH, CISM, CISA, OSCP, CompTIA Se
 Ready to work with us?
 Talk to our team about how we can protect your organisation with security and IT services built around your needs.
 Get in Touch
+
+
+
+## Our Certifications — ISO 27001:2022 | Aadit Technologies
+
+URL: https://aadit.net/certifications
+
+
+
+Home
+Certifications
+
+Our Certifications
+Aadit Technologies Private Limited is certified to ISO/IEC 27001:2022, the international standard for information security management systems. The certificate is issued by Americo Quality Standards Registech Pvt. Ltd., accredited by the United Accreditation Foundation under the IAF Multilateral Recognition Arrangement.
+We publish our certification details in full because we ask the same of the vendors we assess. If you need evidence for a security questionnaire, supplier assessment or audit, everything you need is on this page.
+Request the certificate →
+
+Key takeaways
+Aadit Technologies holds ISO/IEC 27001:2022 certification for its information security management system.
+The certificate number is AMER27161, issued by Americo Quality Standards Registech Pvt. Ltd.
+Americo is accredited by the United Accreditation Foundation, a signatory to the IAF Multilateral Recognition Arrangement, which is what makes the certificate internationally recognised.
+The certified scope covers cloud services, security services, managed services, licensing and SharePoint development.
+Certification is maintained through annual surveillance audits, with full recertification every three years.
+Buyers running a supplier assessment can request a copy of the current certificate directly.
+
+ISO/IEC 27001:2022
+Standard ISO/IEC 27001:2022 — Information Security Management Systems
+Certified entity Aadit Technologies Private Limited
+Certificate number AMER27161
+Certification body Americo Quality Standards Registech Pvt. Ltd.
+Accreditation United Accreditation Foundation (UAF), IAF MLA signatory
+Original issue date 16 May 2025
+Current status Active
+Recertification due 15 May 2028
+Statement of Applicability Version 1.0
+Certified scope
+Information Security Management System for cloud services, security services, managed services, licensing and SharePoint development.
+
+What the certification covers
+ISO 27001 certifies that an organisation operates a management system for information security — not that any single product or control is secure. In practice, certification means Aadit maintains:
+A documented information security management system with defined scope and boundaries
+A risk assessment methodology, applied and reviewed on a defined cycle
+A Statement of Applicability recording which Annex A controls apply and why
+Access control, cryptography, logging and monitoring, and supplier security controls
+An incident management process with defined responsibilities
+Internal audits and management reviews at planned intervals
+Continual improvement, evidenced and assessed at each surveillance audit
+
+How certification is maintained
+ISO 27001 certificates run on a three-year cycle. The management system is assessed at an initial certification audit, then at annual surveillance audits in years one and two, then re-assessed in full at recertification in year three.
+A certificate is only valid while surveillance is current. If you are assessing Aadit as a supplier and need confirmation of current status, contact us and we will provide the current certificate directly.
+
+Why this matters for the work we do
+Aadit advises other organisations on ISO 27001 certification , SOC 2 compliance and DPDP Act compliance . Holding the certification ourselves is not a marketing claim — it means the controls we recommend are controls we operate, and we have been assessed against the same standard we help clients meet.
+It also matters for the services we deliver. Our managed SOC handles client security telemetry, and our VAPT services produce findings that describe exactly how a client could be compromised. Both require a provider whose own information security is independently assessed.
+
+Verifying our certification
+Buyers running a supplier assessment usually need three things:
+A copy of the certificate — available on request through our contact page
+Confirmation of current status — we can provide written confirmation from the certification body
+The Statement of Applicability or scope statement — available under NDA for active procurement
+For questions about the certification body or its accreditation, Americo Quality Standards Registech Pvt. Ltd. is accredited by the United Accreditation Foundation, a signatory to the IAF Multilateral Recognition Arrangement. IAF MLA recognition is the mechanism that makes a certificate issued in one country acceptable in another.
+
+Frequently asked questions
+Is Aadit Technologies ISO 27001 certified?
++ Yes. Aadit Technologies Private Limited holds ISO/IEC 27001:2022 certification, certificate number AMER27161, issued by Americo Quality Standards Registech Pvt. Ltd.
+Which version of ISO 27001 is Aadit certified to?
++ ISO/IEC 27001:2022, the current version of the standard. Certificates issued against the superseded 2013 edition expired on 31 October 2025.
+Who issued the certificate and are they accredited?
++ Americo Quality Standards Registech Pvt. Ltd. issued the certificate. Americo is accredited by the United Accreditation Foundation, a signatory to the IAF Multilateral Recognition Arrangement, which is what gives the certificate international recognition.
+What is the certified scope?
++ The information security management system covering cloud services, security services, managed services, licensing and SharePoint development.
+Can I get a copy of the certificate for our supplier assessment?
++ Yes. Contact us and we will provide the current certificate, along with written confirmation of status if your procurement process requires it.
+Does ISO 27001 certification mean Aadit’s services are certified?
++ No, and this distinction matters. ISO 27001 certifies the management system an organisation operates, not individual products or services. It means Aadit’s own information security is independently assessed against the standard.
+How often is the certification reassessed?
++ Annually through surveillance audits, with a full recertification assessment every three years.
+
+Aadit Technologies provides cybersecurity services , compliance and audit support and managed IT services to organisations across India.
 
 
 
@@ -2882,6 +2963,8 @@ Plan Your Certification
 
 Read our ISO 27001 certification guide for India for scoping, evidence and the independent audit process. Use the ISO 27001 certification cost guide to separate preparation, remediation, certification-body fees and ongoing costs before requesting an estimate.
 
+Aadit holds ISO/IEC 27001:2022 certification for its own information security management system — see our certifications . We implement the standard we are assessed against.
+
 Comprehensive coverage for your organization. What's Included
 
 Gap Analysis
@@ -4285,7 +4368,7 @@ Startups selling to enterprise buyers are usually asked for SOC 2 first, then IS
 Talk to a Specialist
 
 Security & Compliance Concerns
-The challenges we help startups & scaleups address.
+The challenges we help startups and scaleups address.
 
 Passing enterprise security reviews
 Enterprise buyers send lengthy vendor questionnaires before they sign. We help you answer them credibly and put the controls behind those answers in place.
@@ -4415,7 +4498,7 @@ E-commerce and fintech businesses handling cardholder data need PCI DSS complian
 Talk to a Specialist
 
 Security & Compliance Concerns
-The challenges we help e-commerce & fintech address.
+The challenges we help e-commerce and fintech companies address.
 
 Securing online payments (PCI DSS)
 Meet Payment Card Industry requirements across your checkout, storage, and processing to protect cardholder data.
