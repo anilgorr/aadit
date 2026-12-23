@@ -377,6 +377,28 @@ export default function AboutPage() {
           </div>
         </Section>
 
+        {/* Directory verification badge. The link must stay a follow link: rel="noopener" only. */}
+        <Section>
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
+            <p className="text-sm font-semibold tracking-wide text-primary uppercase">
+              Verified company profile
+            </p>
+            <a
+              href="https://techbehemoths.com/company/aadit-technologies"
+              target="_blank"
+              rel="noopener"
+              data-techbehemoths-verification=""
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                alt="TechBehemoths Verification"
+                style={{ width: '180px', maxWidth: '100%', height: 'auto' }}
+              />
+            </a>
+          </div>
+        </Section>
+
         {/* CTA */}
         <Section background="dark">
           <div className="mx-auto max-w-3xl text-center">
