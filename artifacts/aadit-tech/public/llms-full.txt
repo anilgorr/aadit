@@ -365,6 +365,7 @@ Certificate number AMER27161
 Certification body Americo Quality Standards Registech Pvt. Ltd.
 Accreditation United Accreditation Foundation (UAF), IAF MLA signatory
 Original issue date 16 May 2025
+Current status Active
 Recertification due 15 May 2028
 Statement of Applicability Version 1.0
 Certified scope

@@ -31,7 +31,7 @@ export const CERTIFICATIONS: Certification[] = [
     body: 'Americo Quality Standards Registech Pvt. Ltd.',
     accreditation: 'United Accreditation Foundation (UAF), IAF MLA signatory',
     originalIssueDate: '16 May 2025',
-    status: null,
+    status: 'Active',
     nextSurveillance: null,
     recertificationDue: '15 May 2028',
     statementOfApplicability: 'Version 1.0',
