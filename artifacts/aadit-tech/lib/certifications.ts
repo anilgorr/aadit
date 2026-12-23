@@ -19,6 +19,8 @@ export interface Certification {
   recertificationDue: string
   statementOfApplicability: string
   scope: string
+  image?: string
+  imageCaption?: string
 }
 
 export const CERTIFICATIONS: Certification[] = [
@@ -37,6 +39,9 @@ export const CERTIFICATIONS: Certification[] = [
     statementOfApplicability: 'Version 1.0',
     scope:
       'Information Security Management System for cloud services, security services, managed services, licensing and SharePoint development.',
+    image: '/certificates/aadit-iso-27001-2022-certificate.jpg',
+    imageCaption:
+      'Certificate AMER27161 as issued on 16 May 2025. The surveillance audit due after that date has been completed; the current copy is available on request.',
   },
 ]
 
